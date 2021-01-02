@@ -1,4 +1,6 @@
-docs for CLI
+
+Table of contents
+=================
 
 * [Saving webpage](#save)
 * [Archive URL](#get-archive-url)
