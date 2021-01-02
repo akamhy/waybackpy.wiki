@@ -10,5 +10,8 @@ waybackpy can be used as a **python library** and a **CLI application**. Choose 
 
 * [Use as a Command-line interface tool](https://github.com/akamhy/waybackpy/wiki/CLI-docs)
 
+## Cite waybackpy
+Visit https://doi.org/10.5281/zenodo.3977276
+
 ## waybackpy License
 It is released under the [MIT License](https://github.com/akamhy/waybackpy/blob/master/LICENSE).
