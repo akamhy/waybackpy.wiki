@@ -2,7 +2,7 @@
 waybackpy is an open-source python package & command-line tool that interfaces with the Internet Archive's Wayback Machine API.
 
 
-## waybackpy documentation 
+## Documentation 
 
 waybackpy can be used as a python library and a CLI application. Choose one of the following pages based on your requirements.
 
