@@ -12,6 +12,10 @@
 * [Count total archives for an URL](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 
+
+
+
+
 #### Capturing aka Saving an URL using save()
 
 ```python
