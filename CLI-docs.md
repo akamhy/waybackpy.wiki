@@ -1,4 +1,4 @@
-You are currently reading waybackpy docs for use as a CLI tool. If you want to use waybackpy as a python package visit our [Python package docs](https://github.com/akamhy/waybackpy/wiki/Python-package-docs).
+You are currently reading **waybackpy docs for use as a CLI tool**. If you want to use waybackpy as a python package visit our [Python package docs](https://github.com/akamhy/waybackpy/wiki/Python-package-docs).
 
 ## Table of contents
 
