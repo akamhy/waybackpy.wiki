@@ -1,7 +1,6 @@
 
 
-Table of contents
-=================
+## Table of contents
 
 * [Saving a webpage](#capturing-aka-saving-an-url-using-save)
 * [Retrieving archive](#retrieving-the-archive-for-an-url-using-archive_url)
