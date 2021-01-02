@@ -4,4 +4,4 @@ waybackpy can be used as a python library and a CLI application. Choose one of t
 
 * [As a Python package](https://github.com/akamhy/waybackpy/wiki/Python-package-docs)
 
-* [With the Command-line interface](https://github.com/akamhy/waybackpy/wiki/CLI-docs)
+* [As Command-line interface tool](https://github.com/akamhy/waybackpy/wiki/CLI-docs)
