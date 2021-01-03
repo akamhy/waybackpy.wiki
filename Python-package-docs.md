@@ -17,7 +17,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 --------------------------------------------------------
 --------------------------------------------------------
 
-- An instance of the Url class is created when you use waybackpy.Url(url, user_agent)
+- An instance of the Url class (<class 'waybackpy.wrapper.Url'>) is created when you use waybackpy.Url(url, user_agent)
 
 - url and user_agent must be strings.
 
@@ -30,11 +30,12 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 ```python
 import waybackpy
 
-url = "https://en.wikipedia.org/wiki/Multivariable_calculus"
-user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
+url = "https://en.wikipedia.org/wiki/Multivariable_calculus" # must be string
+user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0" # must be string
 
-waybackpy_url_obj = waybackpy.Url(url, user_agent)
-archive = waybackpy_url_obj.save()
+waybackpy_url_obj = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+archive = waybackpy_url_obj.save() # <class 'waybackpy.wrapper.Url'>, convert to string using str()
+
 print(archive)
 ```
 
@@ -43,6 +44,49 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
+
+- call save() on the instance of waybackpy.Url (<class 'waybackpy.wrapper.Url'>) class to create an archive.
+- save() returns a <class 'waybackpy.wrapper.Url'>, use str() on it to get the archive URL as string.
+- Sometimes the wayback machine may not return the archive nor save the page. If archive not found in the header, WaybackError is raised.
+> ```python
+> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
+> user_agent = "..."
+> a = waybackpy.Url(url, user_agent)
+> b = a.save()
+> ````
+
+> ```bash
+> WaybackError: No archive URL found in the API response. This version of waybackpy (2.3.2) is likely out of date or WayBack Machine is 
+> malfunctioning. Visit https://github.com/akamhy/waybackpy for the latest version of waybackpy.
+> Header:
+> {'Server': 'nginx/1.15.8', 'Date': 'Sun, 03 Jan 2021 09:41:47 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 
+> 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'X-App-Server': 'wwwb-app14', 'X-ts': '523', 'X-RL': '0', 'X-Page-
+> Cache': 'MISS', 'X-Archive-Screenname': '0'}
+> ```
+
+> An exception (WaybackError) is raised, you can handle it using try except block. `except WaybackError as e:`
+
+> ```python
+> import waybackpy
+> from waybackpy.exceptions import WaybackError
+> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
+> user_agent = "..."
+> a = waybackpy.Url(url, user_agent)
+> try:
+>     b = a.save()
+> except WaybackError as e:
+>    #handle as you wish
+> ```
+
+- You can use .save().timestamp for timestamp of the archive.
+> Maybe not really useful here as the archive timestamp will be current utc time. (datetime.datetime.utcnow())
+> timestamp is a datetime object <class 'datetime.datetime'>.
+> ```python
+> print(url_object.save().timestamp) # <class 'datetime.datetime'>
+> ```
+> ```bash
+> 2021-01-03 10:13:48.015417
+> ```
 
 -------------------------------------------------------------------------------------------
 
