@@ -15,9 +15,14 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 
 --------------------------------------------------------
-
 --------------------------------------------------------
 
+- An instance of the Url class is created when you use waybackpy.Url(url, user_agent)
+
+- url and user_agent must be strings.
+
+--------------------------------------------------------
+--------------------------------------------------------
 
 
 #### Capturing aka Saving an URL using save()
