@@ -1,18 +1,22 @@
 You are currently reading **waybackpy docs to use it as a python library**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
 
+-----------------------------------------------------
+
 ## Table of contents
 
-* [Saving a webpage](#capturing-aka-saving-an-url-using-save)
-* [Retrieving archive](#retrieving-the-archive-for-an-url-using-archive_url)
-* [Retrieving the oldest archive](#retrieving-the-oldest-archive-for-an-url-using-oldest)
-* [Retrieving the latest/newest archive](#retrieving-the-newest-archive-for-an-url-using-newest)
-* [Retrieving the JSON response of availability API](#retrieving-the-json-response-for-the-availability-api-request)
-* [Retrieving archive close to a specified year, month, day, hour, and minute](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
-* [Get the content of webpage](#get-the-content-of-webpage-using-get)
-* [Count total archives for an URL](#count-total-archives-for-an-url-using-total_archives)
+* [Archiving/Saving a webpage](#capturing-aka-saving-an-url-using-save)
+* [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
+* [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
+* [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
+* [Get the JSON response of the availability API](#retrieving-the-json-response-for-the-availability-api-request)
+* [Retrieving archive close to a specified time (year, month, day, hour, and minute)](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
+* [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
+* [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 
+--------------------------------------------------------
 
+--------------------------------------------------------
 
 
 
@@ -35,6 +39,8 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
 
+-------------------------------------------------------------------------------------------
+
 #### Retrieving the archive for an URL using archive_url
 
 ```python
@@ -53,6 +59,8 @@ https://web.archive.org/web/20201016153320/https://www.google.com/
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyArchiveUrl></sub>
+
+-------------------------------------------------------------------------------------------
 
 #### Retrieving the oldest archive for an URL using oldest()
 
@@ -73,6 +81,8 @@ http://web.archive.org/web/19981111184551/http://google.com:80/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyOldestExample></sub>
 
+-------------------------------------------------------------------------------------------
+
 #### Retrieving the newest archive for an URL using newest()
 
 ```python
@@ -92,6 +102,8 @@ https://web.archive.org/web/20201016150543/https://www.facebook.com/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
 
+-------------------------------------------------------------------------------------------
+
 #### Retrieving the JSON response for the availability API request
 
 ```python
@@ -110,6 +122,8 @@ print(json_dict)
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyJSON></sub>
+
+-------------------------------------------------------------------------------------------
 
 #### Retrieving archive close to a specified year, month, day, hour, and minute using near()
 
@@ -164,6 +178,8 @@ https://web.archive.org/web/20180704090245/https://github.com/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNearExample></sub>
 
+-------------------------------------------------------------------------------------------
+
 #### Get the content of webpage using get()
 
 ```python
@@ -194,6 +210,8 @@ print(google_oldest_archive_source)
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyGetExample#main.py></sub>
 
+-------------------------------------------------------------------------------------------
+
 #### Count total archives for an URL using total_archives()
 
 ```python
@@ -214,6 +232,8 @@ print(archive_count) # total_archives() returns an int
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyTotalArchivesExample></sub>
+
+-------------------------------------------------------------------------------------------
 
 #### List of URLs that Wayback Machine knows and has archived for a domain name
 
