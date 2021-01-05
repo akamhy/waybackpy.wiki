@@ -56,38 +56,45 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 
 ##### Exception/Error Handling 
 
-- Sometimes the wayback machine may not return the archive nor save the page. If archive not found in the header, WaybackError is raised.
-> ```python
-> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
-> user_agent = "..."
-> a = waybackpy.Url(url, user_agent)
-> b = a.save()
-> ````
+- Sometimes the Wayback Machine may deny your archiving requests and not save the webpage. waybackpy will raise 'WaybackError' if your request failed.
 
-> ```bash
-> WaybackError: No archive URL found in the API response. This version of waybackpy (2.3.2) is likely out of date or WayBack Machine is 
-> malfunctioning. Visit https://github.com/akamhy/waybackpy for the latest version of waybackpy.
-> Header:
-> {'Server': 'nginx/1.15.8', 'Date': 'Sun, 03 Jan 2021 09:41:47 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 
-> 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'X-App-Server': 'wwwb-app14', 'X-ts': '523', 'X-RL': '0', 'X-Page-
-> Cache': 'MISS', 'X-Archive-Screenname': '0'}
-> ```
+```python
+url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit" # This webpage doesn't exist (404), therefore can't archive.
+user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
+wayback = waybackpy.Url(url, user_agent)
+archive = wayback.save()
+````
 
-> An exception (WaybackError) is raised, you can handle it using try except block. `except WaybackError as e:`
+```bash
+WaybackError: No archive URL found in the API response. If 'https://github.com/akamhy/waybackpy/this
+-page-doesn't-exit' can be accessed via your web browser then either this version of waybackpy (2.3.3) 
+is out of date or WayBack Machine is malfunctioning. Visit 'https://github.com/akamhy/waybackpy' for 
+the latest version of waybackpy.
+Header:
+{'Server': 'nginx/1.15.8', 'Date': 'Sun, 03 Jan 2021 09:41:47 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 
+'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'X-App-Server': 'wwwb-app14', 'X-ts': '523', 'X-RL': '0', 'X-Page-
+Cache': 'MISS', 'X-Archive-Screenname': '0'}
+```
 
-> ```python
-> import waybackpy
-> from waybackpy.exceptions import WaybackError
-> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
-> user_agent = "..."
-> a = waybackpy.Url(url, user_agent)
-> try:
->     b = a.save()
-> except WaybackError as e:
->    #handle as you wish
-> ```
+* You may handle it (WaybackError) using a try except block.
+
+```python
+import waybackpy
+from waybackpy.exceptions import WaybackError
+
+url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
+user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
+
+wayback = waybackpy.Url(url, user_agent)
+
+try:
+     archive = wayback.save()
+except WaybackError as e:
+    pass # handle as you like!
+```
 
 -------------------------------------------------------------------------------------------
+
 #### Get archive of webpage
 
 ##### Retrieving the archive for an URL using archive_url
@@ -109,7 +116,6 @@ https://web.archive.org/web/20201016153320/https://www.google.com/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyArchiveUrl></sub>
 
--------------------------------------------------------------------------------------------
 
 ##### Retrieving the oldest archive for an URL using oldest()
 
@@ -130,7 +136,6 @@ http://web.archive.org/web/19981111184551/http://google.com:80/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyOldestExample></sub>
 
--------------------------------------------------------------------------------------------
 
 ##### Retrieving the newest archive for an URL using newest()
 
@@ -151,7 +156,6 @@ https://web.archive.org/web/20201016150543/https://www.facebook.com/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
 
--------------------------------------------------------------------------------------------
 
 ##### Retrieving the JSON response for the availability API request
 
@@ -172,7 +176,6 @@ print(json_dict)
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyJSON></sub>
 
--------------------------------------------------------------------------------------------
 
 ##### Retrieving archive close to a specified year, month, day, hour, and minute using near()
 
