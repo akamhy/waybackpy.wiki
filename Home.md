@@ -13,26 +13,28 @@ waybackpy can be used as a python library and a CLI application. Choose one of t
 ## Cite
 To cite waybackpy visit <https://doi.org/10.5281/zenodo.3977276>.
 
-### Tests
+### Contributor’s Guide
+  - Any contributions you make will be under the MIT License.
+  - Read [CONTRIBUTING.md](https://github.com/akamhy/waybackpy/blob/master/CONTRIBUTING.md)
+  - To lint automatically you can install [black](https://pypi.org/project/black/) and run `black .` on the repository root.
+  - You actually skip writing tests and linting :) I will write them for you!
+  - Make sure that your changes pass the testing, read following section to test your changes.
+  - Wayback Machine API ain't much reliable, if your tests fails check if it's really because of your changes.
 
-To run tests locally:
+#### Tests
 
-1) Install or update the testing/coverage tools 
+test locally in two simple steps:
+
+1) Install/update the testing/coverage tools 
 
 ```bash
 pip install codecov pytest pytest-cov -U
 ```
 
-2) Inside the repository run the following commands
+2) In repository root, run
 
 ```bash
 pytest --cov=waybackpy tests/
-```
-
-3) To report coverage run
-
-```bash
-bash <(curl -s https://codecov.io/bash) -t SECRET_CODECOV_TOKEN
 ```
 
 You can find the tests [here](https://github.com/akamhy/waybackpy/tree/master/tests).
