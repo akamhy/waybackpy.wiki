@@ -1,6 +1,12 @@
 You are currently reading **waybackpy docs to use it as a python library**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
 
------------------------------------------------------
+--------------------------------------------------------
+
+- An instance of the Url class (<class 'waybackpy.wrapper.Url'>) is created when you use waybackpy.Url(url, user_agent)
+
+- url and user_agent must be strings.
+
+--------------------------------------------------------
 
 ## Contents
 
@@ -16,13 +22,6 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 * [Cdx](#cdx)
 
-
-
-- An instance of the Url class (<class 'waybackpy.wrapper.Url'>) is created when you use waybackpy.Url(url, user_agent)
-
-- url and user_agent must be strings.
-
---------------------------------------------------------
 
 
 
