@@ -17,15 +17,13 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [Cdx](#cdx)
 
 
---------------------------------------------------------
---------------------------------------------------------
 
 - An instance of the Url class (<class 'waybackpy.wrapper.Url'>) is created when you use waybackpy.Url(url, user_agent)
 
 - url and user_agent must be strings.
 
 --------------------------------------------------------
---------------------------------------------------------
+
 
 
 #### Archiving or Saving a webpage
