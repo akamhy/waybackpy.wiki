@@ -11,6 +11,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 ## Contents
 
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
+  * [Exception/Error Handling](#exceptionerror-handling)
 * [Get archive of webpage]()
   * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
@@ -52,6 +53,9 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 
 - call save() on the instance of waybackpy.Url (<class 'waybackpy.wrapper.Url'>) class to create an archive.
 - save() returns a <class 'waybackpy.wrapper.Url'>, use str() on it to get the archive URL as string.
+
+##### Exception/Error Handling 
+
 - Sometimes the wayback machine may not return the archive nor save the page. If archive not found in the header, WaybackError is raised.
 > ```python
 > url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
