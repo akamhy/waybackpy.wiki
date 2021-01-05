@@ -164,51 +164,55 @@ https://web.archive.org/web/20210105130110/https://www.facebook.com/
 ```python
 from waybackpy import Url
 
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100101 Firefox/38.0"
 url = "https://github.com/"
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100101 Firefox/38.0"
 
-waybackpy_url_obj = Url(url, user_agent)
 
-# Do not pad (don't use zeros in the month, year, day, minute, and hour arguments). e.g. For January, set month = 1 and not month = 01.
-```
+wayback = Url(url, user_agent)
 
-```python
 github_archive_near_2010 = waybackpy_url_obj.near(year=2010)
-print(github_archive_near_2010)
+
+archive_url = github_archive_near_2010.archive_url # <class 'str'>
+timestamp = github_archive_near_2010.timestamp # <class 'datetime.datetime'>
+json_res = github_archive_near_2010.JSON # <class 'dict'>
+days_old = len(github_archive_near_2010) # <class 'int'>
+
+print(archive_url)
+print(timestamp)
+print(json_res)
+print(days_old)
+
+
+print("\n\n")
+
+# NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
+github_archive_near_2018_4th_july_9_2_am = waybackpy_url_obj.near(year=2018, month=7, day=4, hour=9, minute=2)
+
+archive_url = github_archive_near_2018_4th_july_9_2_am.archive_url # <class 'str'>
+timestamp = github_archive_near_2018_4th_july_9_2_am.timestamp # <class 'datetime.datetime'>
+json_res = github_archive_near_2018_4th_july_9_2_am.JSON # <class 'dict'>
+days_old = len(github_archive_near_2018_4th_july_9_2_am) # <class 'int'>
+
+print(archive_url)
+print(timestamp)
+print(json_res)
+print(days_old)
 ```
 
 ```bash
-https://web.archive.org/web/20101018053604/http://github.com:80/
-```
+https://web.archive.org/web/20100215001541/http://en.wikipedia.org:80/wiki/Multivariable_calculus
+2010-02-15 00:15:41
+{'url': 'https://en.wikipedia.org/wiki/Multivariable_calculus', 'timestamp': '201001051321', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20100215001541/http://en.wikipedia.org:80/wiki/Multivariable_calculus', 'status': '200', 'timestamp': '20100215001541', 'available': True}}}
+3977
 
-```python
-github_archive_near_2011_may = waybackpy_url_obj.near(year=2011, month=5)
-print(github_archive_near_2011_may)
-```
 
-```bash
-https://web.archive.org/web/20110518233639/https://github.com/
-```
 
-```python
-github_archive_near_2015_january_26 = waybackpy_url_obj.near(year=2015, month=1, day=26)
-print(github_archive_near_2015_january_26)
-```
+https://web.archive.org/web/20180615033754/https://en.wikipedia.org/wiki/Multivariable_calculus
+2018-06-15 03:37:54
+{'url': 'https://en.wikipedia.org/wiki/Multivariable_calculus', 'timestamp': '201807040902', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20180615033754/https://en.wikipedia.org/wiki/Multivariable_calculus', 'status': '200', 'timestamp': '20180615033754', 'available': True}}}
+935
 
-```bash
-https://web.archive.org/web/20150125102636/https://github.com/
 ```
-
-```python
-github_archive_near_2018_4_july_9_2_am = waybackpy_url_obj.near(year=2018, month=7, day=4, hour=9, minute=2)
-print(github_archive_near_2018_4_july_9_2_am)
-```
-
-```bash
-https://web.archive.org/web/20180704090245/https://github.com/
-```
-
-<sub>The package doesn't support the seconds' argument yet. You are encouraged to create a PR ;)</sub>
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNearExample></sub>
 
