@@ -4,7 +4,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 
 ## Table of contents
 
-* [Archiving/Saving a webpage](#capturing-aka-saving-an-url-using-save)
+* [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
 * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
 * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
 * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
@@ -27,7 +27,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 --------------------------------------------------------
 
 
-#### Capturing aka Saving an URL using save()
+#### Archiving or Saving a webpage
 
 ```python
 import waybackpy
