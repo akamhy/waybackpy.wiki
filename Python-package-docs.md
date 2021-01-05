@@ -5,6 +5,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 ## Table of contents
 
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
+* [Get archive of webpage]()
 * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
 * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
 * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
@@ -91,8 +92,9 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 > ```
 
 -------------------------------------------------------------------------------------------
+#### Get archive of webpage
 
-#### Retrieving the archive for an URL using archive_url
+##### Retrieving the archive for an URL using archive_url
 
 ```python
 import waybackpy
@@ -113,7 +115,7 @@ https://web.archive.org/web/20201016153320/https://www.google.com/
 
 -------------------------------------------------------------------------------------------
 
-#### Retrieving the oldest archive for an URL using oldest()
+##### Retrieving the oldest archive for an URL using oldest()
 
 ```python
 import waybackpy
@@ -134,7 +136,7 @@ http://web.archive.org/web/19981111184551/http://google.com:80/
 
 -------------------------------------------------------------------------------------------
 
-#### Retrieving the newest archive for an URL using newest()
+##### Retrieving the newest archive for an URL using newest()
 
 ```python
 import waybackpy
@@ -155,7 +157,7 @@ https://web.archive.org/web/20201016150543/https://www.facebook.com/
 
 -------------------------------------------------------------------------------------------
 
-#### Retrieving the JSON response for the availability API request
+##### Retrieving the JSON response for the availability API request
 
 ```python
 import waybackpy
@@ -176,7 +178,7 @@ print(json_dict)
 
 -------------------------------------------------------------------------------------------
 
-#### Retrieving archive close to a specified year, month, day, hour, and minute using near()
+##### Retrieving archive close to a specified year, month, day, hour, and minute using near()
 
 ```python
 from waybackpy import Url
