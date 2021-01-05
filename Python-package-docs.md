@@ -13,7 +13,6 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
   * [Exception/Error Handling](#exceptionerror-handling)
 * [Get archive of webpage](#get-archive-of-webpage)
-  * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
   * [Retrieving archive close to a specified time (year, month, day, hour, and minute)](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
@@ -93,26 +92,6 @@ except WaybackError as e:
 -------------------------------------------------------------------------------------------
 
 #### Get archive of webpage
-
-##### Retrieving the archive for an URL using archive_url
-
-```python
-import waybackpy
-
-url = "https://www.google.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
-
-waybackpy_url_obj = waybackpy.Url(url, user_agent)
-archive_url = waybackpy_url_obj.archive_url
-print(archive_url)
-```
-
-```bash
-https://web.archive.org/web/20201016153320/https://www.google.com/
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyArchiveUrl></sub>
-
 
 ##### Retrieving the oldest archive for an URL using oldest()
 
