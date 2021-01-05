@@ -285,9 +285,11 @@ import waybackpy
 URL = "akamhy.github.io"
 UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B435 Safari/600.1.4"
 
-waybackpy_url_object = waybackpy.Url(url=URL, user_agent=UA)
-known_urls = waybackpy_url_object.known_urls(alive=True, subdomain=False) # alive and subdomain are optional.
-print(known_urls) # known_urls() returns list of URLs
+wayback = waybackpy.Url(url=URL, user_agent=UA)
+
+known_urls = wayback.known_urls(alive=True, subdomain=False) # <class 'list'>
+
+print(known_urls)
 ```
 
 ```bash
