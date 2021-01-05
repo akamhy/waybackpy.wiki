@@ -35,12 +35,13 @@ user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
 
 wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
 
-archive = wayback.save() # <class 'waybackpy.wrapper.Url'>, can cast to str using str()
+archive = wayback.save() # <class 'waybackpy.wrapper.Url'>
 
-ts = archive.timestamp  # <class 'datetime.datetime'>
+archive_url = archive.archive_url # <class 'str'>
+timestamp  = archive.timestamp  # <class 'datetime.datetime'>
 
-print(archive)
-print(ts)
+print(archive_url)
+print(timestamp)
 ```
 
 ```bash
@@ -49,9 +50,6 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
-
-- call save() on the instance of waybackpy.Url (<class 'waybackpy.wrapper.Url'>) class to create an archive.
-- save() returns a <class 'waybackpy.wrapper.Url'>, use str() on it to get the archive URL as string.
 
 ##### Exception/Error Handling 
 
