@@ -30,17 +30,22 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 ```python
 import waybackpy
 
-url = "https://en.wikipedia.org/wiki/Multivariable_calculus" # must be string
-user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0" # must be string
+url = "https://en.wikipedia.org/wiki/Multivariable_calculus"
+user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
 
-waybackpy_url_obj = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
-archive = waybackpy_url_obj.save() # <class 'waybackpy.wrapper.Url'>, convert to string using str()
+wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+
+archive = wayback.save() # <class 'waybackpy.wrapper.Url'>, can cast to str using str()
+
+ts = archive.timestamp  # <class 'datetime.datetime'>
 
 print(archive)
+print(ts)
 ```
 
 ```bash
 https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multivariable_calculus
+2021-01-05 12:12:33.264205
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
@@ -76,16 +81,6 @@ https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multiva
 >     b = a.save()
 > except WaybackError as e:
 >    #handle as you wish
-> ```
-
-- You can use .save().timestamp for timestamp of the archive.
-> Maybe not really useful here as the archive timestamp will be current utc time. (datetime.datetime.utcnow())
-> timestamp is a datetime object <class 'datetime.datetime'>.
-> ```python
-> print(url_object.save().timestamp) # <class 'datetime.datetime'>
-> ```
-> ```bash
-> 2021-01-03 10:13:48.015417
 > ```
 
 -------------------------------------------------------------------------------------------
