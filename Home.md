@@ -17,7 +17,7 @@ To cite waybackpy visit <https://doi.org/10.5281/zenodo.3977276>.
   - Any contributions you make will be under the MIT License.
   - Read [CONTRIBUTING.md](https://github.com/akamhy/waybackpy/blob/master/CONTRIBUTING.md)
   - To lint automatically you can install [black](https://pypi.org/project/black/) and run `black .` on the repository root.
-  - You actually skip writing tests and linting :) I will write them for you!
+  - You may actually skip writing tests and linting :) I will write them for you!
   - Make sure that your changes pass the testing, read following section to test your changes.
   - Wayback Machine API ain't much reliable, if your tests fails check if it's really because of your changes.
 
