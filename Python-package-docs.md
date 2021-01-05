@@ -16,7 +16,6 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
   * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
-  * [Get the JSON response of the availability API](#retrieving-the-json-response-for-the-availability-api-request)
   * [Retrieving archive close to a specified time (year, month, day, hour, and minute)](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
 * [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
@@ -155,26 +154,6 @@ https://web.archive.org/web/20201016150543/https://www.facebook.com/
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
-
-
-##### Retrieving the JSON response for the availability API request
-
-```python
-import waybackpy
-
-url = "https://www.facebook.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:39.0) Gecko/20100101 Firefox/39.0"
-
-waybackpy_url_obj = waybackpy.Url(url, user_agent)
-json_dict = waybackpy_url_obj.JSON
-print(json_dict)
-```
-
-```javascript
-{'url': 'https://www.facebook.com/', 'archived_snapshots': {'closest': {'available': True, 'url': 'http://web.archive.org/web/20201016150543/https://www.facebook.com/', 'timestamp': '20201016150543', 'status': '200'}}}
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyJSON></sub>
 
 
 ##### Retrieving archive close to a specified year, month, day, hour, and minute using near()
