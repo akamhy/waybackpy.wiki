@@ -223,27 +223,28 @@ https://web.archive.org/web/20180615033754/https://en.wikipedia.org/wiki/Multiva
 ```python
 import waybackpy
 
-google_url = "https://www.google.com/"
+url = "https://stackoverflow.com/"
 
-User_Agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36"
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36"
 
-waybackpy_url_object = waybackpy.Url(google_url, User_Agent)
+wayback = waybackpy.Url(url, user_agent)
 
 
 # If no argument is passed in get(), it gets the source of the Url used to create the object.
-current_google_url_source = waybackpy_url_object.get()
-print(current_google_url_source)
+# This will get source code of https://stackoverflow.com/
+current_stackoverflow_url_source = wayback.get()
+print(current_stackoverflow_url_source)
 
 
-# The following chunk of code will force a new archive of google.com and get the source of the archived page.
-# waybackpy_url_object.save() type is string.
-google_newest_archive_source = waybackpy_url_object.get(waybackpy_url_object.save())
-print(google_newest_archive_source)
+# The following 2 lines of code will force a new archive of https://stackoverflow.com/ 
+# and get the source code of the archived page.
+stackoverflow_newest_archive_source = wayback.get(wayback.save())
+print(stackoverflow_newest_archive_source)
 
 
-# waybackpy_url_object.oldest() type is str, it's oldest archive of google.com
-google_oldest_archive_source = waybackpy_url_object.get(waybackpy_url_object.oldest())
-print(google_oldest_archive_source)
+# Source code of oldest archive of https://stackoverflow.com/
+stackoverflow_oldest_archive_source = wayback.get(wayback.oldest())
+print(stackoverflow_oldest_archive_source)
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyGetExample#main.py></sub>
