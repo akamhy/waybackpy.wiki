@@ -2,7 +2,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 
 -----------------------------------------------------
 
-## Table of contents
+## Contents
 
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
 * [Get archive of webpage]()
