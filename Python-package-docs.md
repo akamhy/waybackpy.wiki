@@ -170,7 +170,7 @@ user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100
 
 wayback = Url(url, user_agent)
 
-github_archive_near_2010 = waybackpy_url_obj.near(year=2010)
+github_archive_near_2010 = wayback.near(year=2010)
 
 archive_url = github_archive_near_2010.archive_url # <class 'str'>
 timestamp = github_archive_near_2010.timestamp # <class 'datetime.datetime'>
@@ -186,7 +186,7 @@ print(days_old)
 print("\n\n")
 
 # NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
-github_archive_near_2018_4th_july_9_2_am = waybackpy_url_obj.near(year=2018, month=7, day=4, hour=9, minute=2)
+github_archive_near_2018_4th_july_9_2_am = wayback.near(year=2018, month=7, day=4, hour=9, minute=2)
 
 archive_url = github_archive_near_2018_4th_july_9_2_am.archive_url # <class 'str'>
 timestamp = github_archive_near_2018_4th_july_9_2_am.timestamp # <class 'datetime.datetime'>
