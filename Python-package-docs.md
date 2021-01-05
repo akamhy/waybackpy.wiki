@@ -132,15 +132,28 @@ https://web.archive.org/web/19981111184551/http://google.com:80/
 import waybackpy
 
 url = "https://www.facebook.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:39.0) Gecko/20100101 Firefox/39.0"
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
 
-waybackpy_url_obj = waybackpy.Url(url, user_agent)
-newest_archive_url = waybackpy_url_obj.newest()
-print(newest_archive_url)
+wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+archive = wayback.newest() # <class 'waybackpy.wrapper.Url'>
+
+archive_url = archive.archive_url # <class 'str'>
+timestamp = archive.timestamp # <class 'datetime.datetime'>
+json_res = archive.JSON # <class 'dict'>
+days_old = len(archive) # <class 'int'>
+
+
+print(archive_url)
+print(timestamp)
+print(json_res)
+print(days_old)
 ```
 
 ```bash
-https://web.archive.org/web/20201016150543/https://www.facebook.com/
+https://web.archive.org/web/20210105130110/https://www.facebook.com/
+2021-01-05 13:01:10
+{'timestamp': '202101051313', 'url': 'https://www.facebook.com/', 'archived_snapshots': {'closest': {'timestamp': '20210105130110', 'available': True, 'status': '200', 'url': 'http://web.archive.org/web/20210105130110/https://www.facebook.com/'}}}
+0
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
