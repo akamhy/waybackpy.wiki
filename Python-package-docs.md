@@ -13,6 +13,8 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
+* [Cdx](#cdx)
+
 
 --------------------------------------------------------
 --------------------------------------------------------
@@ -308,3 +310,17 @@ print(known_urls) # known_urls() returns list of URLs
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyKnownURLsToWayBackMachineExample#main.py></sub>
+
+#### Cdx
+The docs for Cdx is not complete yet but the following code maybe be useful.
+```python
+from waybackpy import Cdx # waybackpy >= 2.3.3
+url = "https://github.com/akamhy/*"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent)
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
