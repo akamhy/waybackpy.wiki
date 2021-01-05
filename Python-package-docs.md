@@ -12,7 +12,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
   * [Exception/Error Handling](#exceptionerror-handling)
-* [Get archive of webpage]()
+* [Get archive of webpage](#get-archive-of-webpage)
   * [Get any random archive of a webpage](#retrieving-the-archive-for-an-url-using-archive_url)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
