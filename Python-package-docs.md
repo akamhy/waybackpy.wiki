@@ -437,6 +437,7 @@ snapshots = cdx.snapshots()
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
 
   - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
 ```python
