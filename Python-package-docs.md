@@ -433,9 +433,25 @@ for snapshot in snapshots:
     if i == 2:
         break
 ```
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1> </sub>
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1#main.py></sub>
 
   - Ex: Query for 10 capture results with a non-200 status code and non text/html mime type matching a specific digest:
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, filters=["!statuscode:200", "!mimetype:text/html", "digest:2WAXX5NUWNNCS2BDKCO5OVDQBJVNKIVV"])
+snapshots = cdx.snapshots()
+
+i = 0
+for snapshot in snapshots:
+    print(snapshot.digest, snapshot.statuscode, snapshot.archive_url)
+    i += 1
+    if i == 10:
+        break
+```
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering2#main.py> </sub>
 
 ##### Collapsing
 A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that are duplicate are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
