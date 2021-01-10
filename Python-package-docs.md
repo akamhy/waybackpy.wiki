@@ -20,6 +20,10 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 * [CDX Server API](#cdx-server-api)
+  * [Basic usage](#basic-usage)
+  * [Url Match Scope](#url-match-scope)
+  * [Filtering](#filtering)
+  * [Collapsing](#collapsing)
 
 
 
