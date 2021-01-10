@@ -306,6 +306,7 @@ print(known_urls)
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyKnownURLsToWayBackMachineExample#main.py></sub>
 
 #### CDX Server API
+This CDX server API doc is derived from the <https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md>.
 
 ##### Basic usage
 
