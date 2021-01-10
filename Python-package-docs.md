@@ -19,7 +19,7 @@ You are currently reading **waybackpy docs to use it as a python library**. If y
 * [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
-* [Cdx](#cdx)
+* [CDX Server API](#cdx)
 
 
 
@@ -301,7 +301,7 @@ print(known_urls)
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyKnownURLsToWayBackMachineExample#main.py></sub>
 
-#### Cdx
+#### CDX Server API
 The docs for Cdx is not complete yet but the following code maybe be useful.
 ```python
 from waybackpy import Cdx # waybackpy >= 2.3.3
