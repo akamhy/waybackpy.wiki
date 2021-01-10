@@ -316,3 +316,23 @@ snapshots = cdx.snapshots()
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+
+##### Url Match Scope
+The default behavior is to return matches for an exact url. However, the cdx server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
+
+  - `match_type=exact `  (default if omitted) will return results matching exactly archive.org/about/
+  - `match_type=prefix ` will return results for all results under the path archive.org/about/
+  - `match_type=host ` will return results from host archive.org
+  - `match_type=domain ` will return results from host archive.org and all subhosts *.archive.org
+
+```python
+from waybackpy import Cdx
+url = "archive.org/about/"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, match_type="prefix")
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
