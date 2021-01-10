@@ -387,7 +387,7 @@ for snapshot in snapshots:
 ##### Filtering
 
 ###### Date Range
-Date Range: Results may be filtered by timestamp using from= and to= params. The ranges are inclusive and are specified in the same 1 to 14 digit format used for wayback captures: yyyyMMddhhmmss
+Date Range: Results may be filtered by timestamp using start_timestamp= and end_timestamp= params. The ranges are inclusive and are specified in the same 1 to 14 digit format used for wayback captures: yyyyMMddhhmmss
 
 ```python
 from waybackpy import Cdx
