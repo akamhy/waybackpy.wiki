@@ -317,11 +317,50 @@ user_agent = "Your-apps-user-agent"
 cdx = Cdx(url=url, user_agent=user_agent)
 snapshots = cdx.snapshots()
 
-for snapshot in snapshots:
-    print(snapshot.archive_url)
+def snapshot_printer(i, snapshot):
+    """
+    This function is not necessary but we are using to print the output nicely.
+    """
+    urlkey = snapshot.urlkey
+    timestamp = snapshot.timestamp
+    original = snapshot.original
+    mimetype = snapshot.mimetype
+    statuscode = snapshot.statuscode
+    digest = snapshot.digest
+    length = snapshot.length
+    archive_url = snapshot.archive_url
+    datetime_timestamp = snapshot.datetime_timestamp
+    text = (
+        "\n\n"
+        "%d\n"
+        " urlkey : %s\n"
+        " timestamp : %s\n"
+        " original : %s\n"
+        " mimetype : %s\n"
+        " statuscode : %s\n"
+        " digest : %s\n"
+        " length : %s\n"
+        " archive_url : %s\n"
+        " datetime_timestamp : %s\n"
+    ) % (
+        i, 
+        urlkey, 
+        timestamp, 
+        original, 
+        mimetype, 
+        statuscode,
+        digest,
+        length,
+        archive_url,
+        datetime_timestamp,
+        )
+    print(text)
+
+for i, snapshot in  enumerate(snapshots, start =1):
+    snapshot_printer(i, snapshot)
 ```
 
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
 
 ##### Url Match Scope
 The default behavior is to return matches for an exact url. However, the cdx server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
@@ -342,6 +381,7 @@ snapshots = cdx.snapshots()
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
 
 ##### Filtering
 
