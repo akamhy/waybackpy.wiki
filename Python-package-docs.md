@@ -418,6 +418,23 @@ for snapshot in snapshots:
 
   - Ex: Query for 2 capture results with a non-200 status code:
 
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, filters=["!statuscode:200"])
+snapshots = cdx.snapshots()
+
+i = 0
+for snapshot in snapshots:
+    print(snapshot.statuscode, snapshot.archive_url)
+    i += 1
+    if i == 2:
+        break
+```
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1> </sub>
+
   - Ex: Query for 10 capture results with a non-200 status code and non text/html mime type matching a specific digest:
 
 ##### Collapsing
@@ -437,7 +454,7 @@ snapshots = cdx.snapshots()
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
 
   - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
 ```python
