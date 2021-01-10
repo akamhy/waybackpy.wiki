@@ -321,6 +321,8 @@ for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
 
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
+
 ##### Url Match Scope
 The default behavior is to return matches for an exact url. However, the cdx server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
 
