@@ -452,3 +452,14 @@ for snapshot in snapshots:
 ```
 
   - Ex: Only show unique urls in a prefix query (filtering out captures except first capture of a given url). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, collapses=["urlkey"], match_type="prefix")
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
