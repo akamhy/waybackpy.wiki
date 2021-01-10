@@ -423,9 +423,20 @@ for snapshot in snapshots:
 ##### Collapsing
 A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that are duplicate are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
 
-To use collapsing, add one or more collapse=field or collapse=field:N where N is the first N characters of field to test.
+To use collapsing, add one or more field or field:N to 'collapses=[]' where field is one of (urlkey, timestamp, original, mimetype, statuscode, digest and length) and N is the first N characters of field to test.
 
   - Ex: Only show at most 1 capture per hour (compare the first 10 digits of the timestamp field). Given 2 captures 20130226010000 and 20130226010800, since first 10 digits 2013022601 match, the 2nd capture will be filtered out.
+```python 
+from waybackpy import Cdx
+url = "google.com"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, collapses=["timestamp:10"])
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
 
   - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
 
