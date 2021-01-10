@@ -302,9 +302,11 @@ print(known_urls)
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyKnownURLsToWayBackMachineExample#main.py></sub>
 
 #### CDX Server API
-The docs for Cdx is not complete yet but the following code maybe be useful.
+
+##### Basic usage
+
 ```python
-from waybackpy import Cdx # waybackpy >= 2.3.3
+from waybackpy import Cdx
 url = "https://github.com/akamhy/*"
 user_agent = "Your-apps-user-agent"
 
