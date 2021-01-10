@@ -336,3 +336,36 @@ snapshots = cdx.snapshots()
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+
+##### Filtering
+
+###### Date Range
+Date Range: Results may be filtered by timestamp using from= and to= params. The ranges are inclusive and are specified in the same 1 to 14 digit format used for wayback captures: yyyyMMddhhmmss
+
+###### Regex filtering
+  - It is possible to filter on a specific field or the entire CDX line (which is space delimited). Filtering by specific field is often simpler. Any number of filter params of the following form may be specified: filter=[!]field:regex may be specified.
+
+
+
+    - field is one of the named cdx fields (listed in the JSON query) or an index of the field. It is often useful to filter by mimetype or statuscode
+
+
+    - Optional: ! before the query inverts the match, that is, will return results that do NOT match the regex.
+
+
+    - regex is any standard Java regex pattern (http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html)
+
+  - Ex: Query for 2 capture results with a non-200 status code:
+
+  - Ex: Query for 10 capture results with a non-200 status code and non text/html mime type matching a specific digest:
+
+##### Collapsing
+A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that are duplicate are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
+
+To use collapsing, add one or more collapse=field or collapse=field:N where N is the first N characters of field to test.
+
+  - Ex: Only show at most 1 capture per hour (compare the first 10 digits of the timestamp field). Given 2 captures 20130226010000 and 20130226010800, since first 10 digits 2013022601 match, the 2nd capture will be filtered out.
+
+  - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
+
+  - Ex: Only show unique urls in a prefix query (filtering out captures except first capture of a given url). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
