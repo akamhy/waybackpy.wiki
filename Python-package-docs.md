@@ -1,11 +1,6 @@
 You are currently reading **waybackpy docs to use it as a python module**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
 
 --------------------------------------------------------
-
-- An instance of the Url class (<class 'waybackpy.wrapper.Url'>) is created when you use waybackpy.Url(url, user_agent)
-
-- url and user_agent must be strings.
-
 --------------------------------------------------------
 
 ## Contents
