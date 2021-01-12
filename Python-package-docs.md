@@ -270,20 +270,18 @@ PetaboxLoader3.datanode: 92.613 (4)\n  RedisCDXSource: 1.051\n  exclusion.robots
 #### Count total archives for an URL using total_archives()
 
 ```python
-import waybackpy
-
-URL = "https://en.wikipedia.org/wiki/Python (programming language)"
-UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B435 Safari/600.1.4"
-
-wayback = waybackpy.Url(url=URL, user_agent=UA)
-
-total_archives = wayback.total_archives() # <class 'int'>
-
-print(total_archives)
-```
-
-```bash
+>>> 
+>>> import waybackpy
+>>> 
+>>> URL = "https://en.wikipedia.org/wiki/Python (programming language)"
+>>> UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B435 Safari/600.1.4"
+>>> 
+>>> wayback = waybackpy.Url(url=URL, user_agent=UA)
+>>> 
+>>> total_archives = wayback.total_archives() # <class 'int'>
+>>> total_archives
 2550
+>>> 
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyTotalArchivesExample></sub>
