@@ -1,7 +1,6 @@
 You are currently reading **waybackpy docs to use it as a python module**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
 
 --------------------------------------------------------
---------------------------------------------------------
 
 ## Contents
 
@@ -291,7 +290,7 @@ PetaboxLoader3.datanode: 92.613 (4)\n  RedisCDXSource: 1.051\n  exclusion.robots
 #### List of URLs that Wayback Machine knows and has archived for a domain name
 
 1) If alive=True is set, waybackpy will check all URLs to identify the alive URLs. Don't use with popular websites like google or it would take too long.
-2) To include URLs from subdomain set sundomain=True
+2) To include URLs from subdomain set subdomain=True
 
 ```python
 import waybackpy
@@ -374,12 +373,12 @@ for i, snapshot in  enumerate(snapshots, start =1):
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
 
 ##### Url Match Scope
-The default behavior is to return matches for an exact url. However, the cdx server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
+The default behavior is to return matches for an exact URL. However, the CDX server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
 
   - `match_type=exact `  (default if omitted) will return results matching exactly archive.org/about/
   - `match_type=prefix ` will return results for all results under the path archive.org/about/
   - `match_type=host ` will return results from host archive.org
-  - `match_type=domain ` will return results from host archive.org and all subhosts *.archive.org
+  - `match_type=domain ` will return results from host archive.org and all sub-hosts *.archive.org
 
 ```python
 from waybackpy import Cdx
