@@ -7,7 +7,7 @@ You are currently reading **waybackpy docs to use it as a python module**. If yo
 
 * [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
   * [Exception/Error Handling](#exceptionerror-handling)
-* [Get archive of webpage](#get-archive-of-webpage)
+* [Retrieve archive of webpage](#retrieve-archive-of-webpage)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
   * [Retrieving archive close to a specified time (year, month, day, hour, and minute)](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
@@ -95,7 +95,7 @@ Header:
 
 -------------------------------------------------------------------------------------------
 
-#### Get archive of webpage
+#### Retrieve archive of webpage
 
 ##### Retrieving the oldest archive for an URL using oldest()
 
