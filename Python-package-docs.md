@@ -26,25 +26,27 @@ You are currently reading **waybackpy docs to use it as a python module**. If yo
 #### Archiving or Saving a webpage
 
 ```python
-import waybackpy
-
-url = "https://en.wikipedia.org/wiki/Multivariable_calculus"
-user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
-
-wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
-
-archive = wayback.save() # <class 'waybackpy.wrapper.Url'>
-
-archive_url = archive.archive_url # <class 'str'>
-timestamp  = archive.timestamp  # <class 'datetime.datetime'>
-
-print(archive_url)
-print(timestamp)
-```
-
-```bash
-https://web.archive.org/web/20201016171808/https://en.wikipedia.org/wiki/Multivariable_calculus
-2021-01-05 12:12:33.264205
+>>> import waybackpy
+>>> url = "https://en.wikipedia.org/wiki/Multivariable_calculus"
+>>> user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
+>>> 
+>>> wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+>>> 
+>>> archive = wayback.save() # <class 'waybackpy.wrapper.Url'>
+>>> 
+>>> archive_url = archive.archive_url # <class 'str'>
+>>> archive_url
+'https://web.archive.org/web/20210111205023/https://en.wikipedia.org/wiki/Multivariable_calculus'
+>>> 
+>>> timestamp  = archive.timestamp  # <class 'datetime.datetime'>
+>>> timestamp
+datetime.datetime(2021, 1, 12, 12, 40, 26, 767263)
+>>> 
+>>> archive.get() # get the source code of this nascent archive
+'<!DOCTYPE html>\n<html class="client-nojs" lang="en" dir="ltr">\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'www
+... Lots of text
+\n  exclusion.robots: 0.113\n  exclusion.robots.policy: 0.104\n  RedisCDXSource: 7.363\n  esindex: 0.011\n  LoadShardBlock: 106.572 (3)\n  PetaboxLoader3.datanode: 92.368 (4)\n  CDXLines.iter: 22.139 (3)\n  load_resource: 95.684\n  PetaboxLoader3.resolve: 38.23\n-->'
+>>>
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
