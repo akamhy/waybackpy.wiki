@@ -136,31 +136,36 @@ datetime.datetime(1998, 11, 11, 18, 45, 51)
 ##### Retrieving the newest archive for an URL using newest()
 
 ```python
-import waybackpy
+>> 
+>>> 
+>>> 
+>>> import waybackpy
+>>> 
+>>> url = "https://www.facebook.com/"
+>>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
+>>> 
+>>> wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+>>> archive = wayback.newest() # <class 'waybackpy.wrapper.Url'>
 
-url = "https://www.facebook.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
-
-wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
-archive = wayback.newest() # <class 'waybackpy.wrapper.Url'>
-
-archive_url = archive.archive_url # <class 'str'>
-timestamp = archive.timestamp # <class 'datetime.datetime'>
-json_res = archive.JSON # <class 'dict'>
-days_old = len(archive) # <class 'int'>
-
-
-print(archive_url)
-print(timestamp)
-print(json_res)
-print(days_old)
-```
-
-```bash
-https://web.archive.org/web/20210105130110/https://www.facebook.com/
-2021-01-05 13:01:10
-{'timestamp': '202101051313', 'url': 'https://www.facebook.com/', 'archived_snapshots': {'closest': {'timestamp': '20210105130110', 'available': True, 'status': '200', 'url': 'http://web.archive.org/web/20210105130110/https://www.facebook.com/'}}}
+>>> 
+>>> archive.archive_url # <class 'str'>
+'https://web.archive.org/web/20210112130109/https://www.facebook.com/'
+>>> 
+>>> archive.timestamp # <class 'datetime.datetime'>
+datetime.datetime(2021, 1, 12, 13, 1, 9)
+>>> 
+>>> archive.JSON # <class 'dict'>
+{'url': 'https://www.facebook.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20210112130109/https://www.facebook.com/', 'status': '200', 'timestamp': '20210112130109', 'available': True}}, 'timestamp': '202101121306'}
+>>> 
+>>> 
+>>> len(archive) # <class 'int'>
 0
+>>> 
+>>> archive.get()
+'<!DOCTYPE html>\n<html lang="en" id="facebook" class="no_js">\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app39.us.archive.org\';v.server_ms=617;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8"></script>\n<script type="text/javascript" src="/_static/js/wombat.js?v=cRqOKCOw" charset="utf-8"></script>\n<script type="text/javascript">\n  __wm.init("https://web.archive.org/web");\n  __wm.wombat("https://www.facebook.com/","20210112130109","https://web.archive.org/","web","/_static/",\n\t    
+...
+\n  RedisCDXSource: 18.667\n  exclusion.robots: 0.247\n  PetaboxLoader3.datanode: 272.07 (6)\n  CDXLines.iter: 24.723 (3)\n  load_resource: 115.351\n  exclusion.robots.policy: 0.226\n  esindex: 0.017\n  LoadShardBlock: 374.921 (6)\n-->'
+>>> 
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
