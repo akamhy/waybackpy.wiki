@@ -100,24 +100,34 @@ Header:
 ##### Retrieving the oldest archive for an URL using oldest()
 
 ```python
-import waybackpy
+>>> 
+>>> 
+>>> import waybackpy
+>>> 
+>>> url = "https://www.google.com/"
+>>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
+>>> 
+>>> wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
+>>> 
+>>> archive = wayback.oldest() # <class 'waybackpy.wrapper.Url'>
+>>> 
+>>> archive.archive_url # <class 'str'>
+'https://web.archive.org/web/19981111184551/http://google.com:80/'
+>>> 
+>>> archive.timestamp # <class 'datetime.datetime'>
+datetime.datetime(1998, 11, 11, 18, 45, 51)
+>>> 
+>>> archive.JSON # <class 'dict'>
+{'url': 'https://www.google.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/19981111184551/http://google.com:80/', 'status': '200', 'timestamp': '19981111184551', 'available': True}}, 'timestamp': '199401121300'}
+>>> 
+>>> len(archive) # <class 'int'> Here len is (date of archive - todays date) in days
+8097
+>>> 
+>>> archive.get() # source of the oldest archive of google.com
+'<script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app12.us.archive.org\';v.server_ms=2562;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8"></script>\n<script type="text/javascript" src="/_static/js/wombat.js?v=cRqOKCOw" charset="utf-8"></script>\n<script type="text/javascript">\n  __wm.init("https://web.archive.org/web");\n  __wm.wombat("http://google.com:80/","19981111184551","https://web.archive.org/","web","/_static/",\n\t      "910809951");\n</script>\n<link rel="stylesheet" type="text/css" href="/_static/css/banner-styles.css?v=bsmaklHF" />\n<link rel="stylesheet" type="text/css" href="/_static/css/iconochive.css?v=qtvMKcIJ" />\n<!-- End Wayback Rewrite JS Include -->\n<h1>Welcome to Google</h1>\n<a href="https://web.archive.org/web/19981111184551/http://google.stanford.edu/">Google Search Engine Prototype</a><br>\n<a href="https://web.archive.org/web/19981111184551/http://alpha.google.com/">\nMight-work-some-of-the-time-prototype that is much more up to date.</a>\n\n<!--\n     FILE ARCHIVED ON 18:45:51 Nov 11, 1998 AND RETRIEVED FROM THE\n     INTERNET ARCHIVE ON 13:02:34 Jan 12, 2021.\n     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.\n\n     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.\n     SECTION 108(a)(3)).\n-->\n<!--\nplayback timings (ms):\n  load_resource: 99.357\n  RedisCDXSource: 4.949\n  exclusion.robots.policy: 0.124\n  LoadShardBlock: 2241.633 (6)\n  PetaboxLoader3.datanode: 2162.682 (7)\n  esindex: 0.01\n  CDXLines.iter: 188.262 (3)\n  exclusion.robots: 0.135\n  PetaboxLoader3.resolve: 37.029\n-->'
+>>> 
+>>> 
 
-url = "https://www.google.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
-
-wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
-archive = wayback.oldest() # <class 'waybackpy.wrapper.Url'>
-
-archive_url = archive.archive_url # <class 'str'>
-timestamp = archive.timestamp # <class 'datetime.datetime'>
-json_res = archive.JSON # <class 'dict'>
-days_old = len(archive) # <class 'int'>
-
-
-print(archive_url)
-print(timestamp)
-print(json_res)
-print(days_old)
 ```
 
 ```bash
