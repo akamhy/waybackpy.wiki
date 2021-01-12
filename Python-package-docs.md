@@ -136,8 +136,6 @@ datetime.datetime(1998, 11, 11, 18, 45, 51)
 ##### Retrieving the newest archive for an URL using newest()
 
 ```python
->> 
->>> 
 >>> 
 >>> import waybackpy
 >>> 
