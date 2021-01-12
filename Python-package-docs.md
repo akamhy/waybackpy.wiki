@@ -130,13 +130,6 @@ datetime.datetime(1998, 11, 11, 18, 45, 51)
 
 ```
 
-```bash
-https://web.archive.org/web/19981111184551/http://google.com:80/
-1998-11-11 18:45:51
-{'archived_snapshots': {'closest': {'timestamp': '19981111184551', 'available': True, 'status': '200', 'url': 'http://web.archive.org/web/19981111184551/http://google.com:80/'}}, 'timestamp': '199401051310', 'url': 'https://www.google.com/'}
-8090
-```
-
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyOldestExample></sub>
 
 
