@@ -10,7 +10,7 @@ You are currently reading **waybackpy docs to use it as a python module**. If yo
 * [Retrieve archive of webpage](#retrieve-archive-of-webpage)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
-  * [Retrieving archive close to a specified time (year, month, day, hour, and minute)](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-using-near)
+  * [Retrieving archive close to a specified time (year, month, day, hour, and minute) or unix timestamp](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-or-unix-timestamp-using-near)
 * [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
@@ -169,58 +169,66 @@ datetime.datetime(2021, 1, 12, 13, 1, 9)
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
 
 
-##### Retrieving archive close to a specified year, month, day, hour, and minute using near()
+##### Retrieving archive close to a specified year, month, day, hour, and minute or unix timestamp using near()
 
 ```python
-from waybackpy import Url
-
-url = "https://github.com/"
-user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100101 Firefox/38.0"
-
-
-wayback = Url(url, user_agent)
-
-github_archive_near_2010 = wayback.near(year=2010)
-
-archive_url = github_archive_near_2010.archive_url # <class 'str'>
-timestamp = github_archive_near_2010.timestamp # <class 'datetime.datetime'>
-json_res = github_archive_near_2010.JSON # <class 'dict'>
-days_old = len(github_archive_near_2010) # <class 'int'>
-
-print(archive_url)
-print(timestamp)
-print(json_res)
-print(days_old)
-
-
-print("\n\n")
-
-# NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
-github_archive_near_2018_4th_july_9_2_am = wayback.near(year=2018, month=7, day=4, hour=9, minute=2)
-
-archive_url = github_archive_near_2018_4th_july_9_2_am.archive_url # <class 'str'>
-timestamp = github_archive_near_2018_4th_july_9_2_am.timestamp # <class 'datetime.datetime'>
-json_res = github_archive_near_2018_4th_july_9_2_am.JSON # <class 'dict'>
-days_old = len(github_archive_near_2018_4th_july_9_2_am) # <class 'int'>
-
-print(archive_url)
-print(timestamp)
-print(json_res)
-print(days_old)
-```
-
-```bash
-https://web.archive.org/web/20100215001541/http://en.wikipedia.org:80/wiki/Multivariable_calculus
-2010-02-15 00:15:41
-{'url': 'https://en.wikipedia.org/wiki/Multivariable_calculus', 'timestamp': '201001051321', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20100215001541/http://en.wikipedia.org:80/wiki/Multivariable_calculus', 'status': '200', 'timestamp': '20100215001541', 'available': True}}}
-3977
-
-
-
-https://web.archive.org/web/20180615033754/https://en.wikipedia.org/wiki/Multivariable_calculus
-2018-06-15 03:37:54
-{'url': 'https://en.wikipedia.org/wiki/Multivariable_calculus', 'timestamp': '201807040902', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20180615033754/https://en.wikipedia.org/wiki/Multivariable_calculus', 'status': '200', 'timestamp': '20180615033754', 'available': True}}}
-935
+>>> 
+>>> 
+>>> from waybackpy import Url
+>>> 
+>>> url = "https://github.com/"
+>>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100101 Firefox/38.0"
+>>> 
+>>> wayback = Url(url, user_agent)
+>>> 
+>>> github_archive_near_2010 = wayback.near(year=2010)
+>>> 
+>>> github_archive_near_2010.archive_url # <class 'str'>
+'https://web.archive.org/web/20100114051436/http://github.com:80/'
+>>> github_archive_near_2010.timestamp # <class 'datetime.datetime'>
+datetime.datetime(2010, 1, 14, 5, 14, 36)
+>>> github_archive_near_2010.JSON # <class 'dict'>
+{'url': 'https://github.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20100114051436/http://github.com:80/', 'status': '200', 'timestamp': '20100114051436', 'available': True}}, 'timestamp': '201001121312'}
+>>> 
+>>> len(github_archive_near_2010) # <class 'int'>
+4016
+>>> 
+>>> github_archive_near_2010.get()
+'\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"\n  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n\n<html 
+...
+PetaboxLoader3.datanode: 214.642 (7)\n  RedisCDXSource: 11.036\n  CDXLines.iter: 179.035 (3)\n  load_resource: 75.475\n  LoadShardBlock: 1014.357 (6)\n  PetaboxLoader3.resolve: 57.963 (2)\n-->'
+>>> 
+>>> 
+>>> github_archive_near_2018_4th_july_9_2_am = wayback.near(year=2018, month=7, day=4, hour=9, minute=2)
+>>> # NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
+... 
+>>> 
+>>> archive_url = github_archive_near_2018_4th_july_9_2_am.archive_url # <class 'str'>
+>>> timestamp = github_archive_near_2018_4th_july_9_2_am.timestamp # <class 'datetime.datetime'>
+>>> json_res = github_archive_near_2018_4th_july_9_2_am.JSON # <class 'dict'>
+>>> days_old = len(github_archive_near_2018_4th_july_9_2_am) # <class 'int'>
+>>> 
+>>> archive_url
+'https://web.archive.org/web/20180704090245/https://github.com/'
+>>> timestamp
+datetime.datetime(2018, 7, 4, 9, 2, 45)
+>>> json_res
+{'url': 'https://github.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20180704090245/https://github.com/', 'status': '200', 'timestamp': '20180704090245', 'available': True}}, 'timestamp': '201807040902'}
+>>> 
+>>> days_old
+923
+>>>
+>>> 
+>>> unix_ts = 1200144258 # you can pass str, int or float.
+>>> archive = wayback.near(unix_timestamp=unix_ts)
+>>> 
+>>> archive.archive_url
+'https://web.archive.org/web/20080514210148/http://github.com/'
+>>> 
+>>> archive.timestamp
+datetime.datetime(2008, 5, 14, 21, 1, 48)
+>>> 
+>>> 
 
 ```
 
