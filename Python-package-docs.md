@@ -11,7 +11,7 @@ You are currently reading **waybackpy docs to use it as a python module**. If yo
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
   * [Retrieving archive close to a specified time (year, month, day, hour, and minute) or unix timestamp](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-or-unix-timestamp-using-near)
-* [Get the text of archive or the webpage](#get-the-content-of-webpage-using-get)
+* [Get the page source of archives](#get-the-content-of-webpage-using-get)
 * [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 * [CDX Server API](#cdx-server-api)
