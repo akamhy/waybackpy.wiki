@@ -289,8 +289,7 @@ PetaboxLoader3.datanode: 92.613 (4)\n  RedisCDXSource: 1.051\n  exclusion.robots
 
 #### List of URLs that Wayback Machine knows and has archived for a domain name
 
-1) If alive=True is set, waybackpy will check all URLs to identify the alive URLs. Don't use with popular websites like google or it would take too long.
-2) To include URLs from subdomain set subdomain=True
+  - To include URLs from subdomain set subdomain=True
 
 ```python
 import waybackpy
@@ -300,7 +299,7 @@ UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML,
 
 wayback = waybackpy.Url(url=URL, user_agent=UA)
 
-known_urls = wayback.known_urls(alive=True, subdomain=False) # <class 'list'>
+known_urls = wayback.known_urls(subdomain=False) # <class 'list'>
 
 print(known_urls)
 ```
