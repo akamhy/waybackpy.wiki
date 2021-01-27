@@ -73,7 +73,7 @@ Header:
 
 ````
 
-* You can handle it (WaybackError) using a try except block.
+* You can handle it (WaybackError) using a try-except block.
 
 ```python
 >>> 
@@ -168,7 +168,7 @@ datetime.datetime(2021, 1, 12, 13, 1, 9)
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
 
 
-##### Retrieving archive close to a specified year, month, day, hour, and minute or unix timestamp using near()
+##### Retrieving archive close to a specified year, month, day, hour, and a minute or UNIX timestamp using near()
 
 ```python
 >>> 
@@ -328,7 +328,7 @@ snapshots = cdx.snapshots()
 
 def snapshot_printer(i, snapshot):
     """
-    This function is not necessary but we are using to print the output nicely.
+    This function is not necessary but we are using it to print the output nicely.
     """
     urlkey = snapshot.urlkey
     timestamp = snapshot.timestamp
@@ -412,7 +412,7 @@ for snapshot in snapshots:
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Filtering-Date-Range#main.py> </sub>
 
 ###### Regex filtering
-  - It is possible to filter on a specific field or the entire CDX line (which is space delimited). Filtering by specific field is often simpler. Any number of filter params of the following form may be specified: filters=["[!]field:regex"] may be specified.
+  - It is possible to filter on a specific field or the entire CDX line (which is space-delimited). Filtering by specific field is often simpler. Any number of filter params of the following form may be specified: filters=["[!]field:regex"] may be specified.
 
 
 
@@ -462,11 +462,11 @@ for snapshot in snapshots:
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering2#main.py> </sub>
 
 ##### Collapsing
-A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that are duplicate are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
+A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that is duplicate and are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
 
-To use collapsing, add one or more field or field:N to 'collapses=[]' where field is one of (urlkey, timestamp, original, mimetype, statuscode, digest and length) and N is the first N characters of field to test.
+To use collapsing, add one or more field or field:N to 'collapses=[]' where the field is one of (urlkey, timestamp, original, mimetype, statuscode, digest, and length) and N is the first N characters of the field to test.
 
-  - Ex: Only show at most 1 capture per hour (compare the first 10 digits of the timestamp field). Given 2 captures 20130226010000 and 20130226010800, since first 10 digits 2013022601 match, the 2nd capture will be filtered out.
+  - Ex: Only show at most 1 capture per hour (compare the first 10 digits of the timestamp field). Given 2 captures 20130226010000 and 20130226010800, since the first 10 digits 2013022601 matches, the 2nd capture will be filtered out.
 ```python 
 from waybackpy import Cdx
 url = "google.com"
@@ -494,7 +494,7 @@ for snapshot in snapshots:
 ```
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-second#main.py> </sub>
 
-  - Ex: Only show unique urls in a prefix query (filtering out captures except first capture of a given url). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
+  - Ex: Only show unique URLs in a prefix query (filtering out captures except for the first capture of a given URL). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
 ```python
 from waybackpy import Cdx
 url = "archive.org"
