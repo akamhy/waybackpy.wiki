@@ -2,7 +2,7 @@
 waybackpy (pronounced way-back-py or way-back-pee) is an open-source python package & command-line tool that interfaces with the Internet Archive's Wayback Machine API.
 
 
-## Documentation 
+## Documentation
 
 waybackpy can be used as a python library and a CLI application. Choose one of the following pages based on your requirements.
 
@@ -16,7 +16,7 @@ waybackpy can be used as a python library and a CLI application. Choose one of t
   - Read [CONTRIBUTING.md](https://github.com/akamhy/waybackpy/blob/master/CONTRIBUTING.md)
   - To lint automatically you can install [black](https://pypi.org/project/black/) and run `black .` on the repository root.
   - You may actually skip writing tests and linting :) I will write them for you!
-  - Make sure that your changes pass the testing, read following section to test your changes.
+  - Make sure that your changes pass the testing, read the following section to test your changes.
   - Wayback Machine API ain't much reliable, if your tests fails check if it's really because of your changes.
 
 ### Tests
