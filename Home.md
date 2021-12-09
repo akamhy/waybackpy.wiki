@@ -49,8 +49,6 @@ Fill 'Describe the Release' with changes made and features added. Finally, hit t
 
 4. The workflow at <https://github.com/akamhy/waybackpy/blob/master/.github/workflows/python-publish.yml> will do the rest for you.
 
-## Cite
-To cite waybackpy visit <https://doi.org/10.5281/zenodo.3977276>.
 
 ## License
 waybackpy is released under the [MIT License](https://github.com/akamhy/waybackpy/blob/master/LICENSE).
