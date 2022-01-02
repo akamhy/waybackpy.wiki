@@ -9,7 +9,7 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 * [Archive near specified time](#archive-near-time)
 * [Fetch all the URLs that the Wayback Machine knows for a domain](#fetch-all-the-urls-that-the-wayback-machine-knows-for-a-domain)
 
-#### Save
+### Save
 
 This feature uses Wayback Machine's [Save API](./Wayback-Machine-APIs#save-api).
 
@@ -41,7 +41,7 @@ Save API headers:
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashSave></sub>
 
 
-#### Oldest archive
+### Oldest archive
 
 This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
@@ -65,7 +65,7 @@ JSON response:
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashOldest></sub>
 
-#### Newest archive
+### Newest archive
 
 This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
@@ -77,17 +77,37 @@ Archive URL:
 https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 ```
 
+Use the `--json` flag to get the availability API's JSON response.
+
+```bash
+$ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest --json
+Archive URL:
+https://web.archive.org/web/20220102124306/https://en.wikipedia.org/wiki/YouTube
+JSON response:
+{"url": "https://en.wikipedia.org/wiki/YouTube", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20220102124306/https://en.wikipedia.org/wiki/YouTube", "timestamp": "20220102124306"}}, "timestamp": "20220102143824"}
+```
+
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
 
 
-#### Archive near time
+### Archive near time
 
 This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
 ```bash
-$ waybackpy --url facebook.com --user_agent "my-unique-user-agent" --near --year 2012 --month 5 --day 12
+$ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8
 Archive URL:
-https://web.archive.org/web/20120512134743/http://www.facebook.com/
+https://web.archive.org/web/20080808014003/http://www.google.com:80/
+```
+
+Use the `--json` flag to get the availability API's JSON response.
+
+```bash
+$ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8 --json
+Archive URL:
+https://web.archive.org/web/20080808014003/http://www.google.com:80/
+JSON response:
+{"url": "google.com", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20080808014003/http://www.google.com:80/", "timestamp": "20080808014003"}}, "timestamp": "200808080840"}
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNear></sub>
