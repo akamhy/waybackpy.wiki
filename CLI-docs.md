@@ -4,7 +4,6 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 
 
 * [Saving webpage](#save)
-* [Archive URL](#get-archive-url)
 * [Oldest archive URL](#oldest-archive)
 * [Newest archive URL](#newest-archive)
 * [JSON response of API](#get-json-data-of-avaialblity-api)
