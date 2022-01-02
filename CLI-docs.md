@@ -6,7 +6,6 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 * [Saving webpage](#save)
 * [Oldest archive URL](#oldest-archive)
 * [Newest archive URL](#newest-archive)
-* [Total archives](#total-number-of-archives)
 * [Archive near specified time](#archive-near-time)
 * [Get the source code](#get-the-source-code)
 * [Fetch all the URLs that the Wayback Machine knows for a domain](#fetch-all-the-urls-that-the-wayback-machine-knows-for-a-domain)
@@ -65,16 +64,6 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
 
-
-#### Total number of archives
-
-```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/Linux_kernel" --user_agent "my-unique-user-agent" --total
-853
-
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashTotal></sub>
 
 #### Archive near time
 
