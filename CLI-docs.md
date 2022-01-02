@@ -69,7 +69,8 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 ```bash
 $ waybackpy --url facebook.com --user_agent "my-unique-user-agent" --near --year 2012 --month 5 --day 12
-https://web.archive.org/web/20120512142515/https://www.facebook.com/
+Archive URL:
+https://web.archive.org/web/20120512134743/http://www.facebook.com/
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNear></sub>
