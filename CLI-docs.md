@@ -56,9 +56,12 @@ https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/Space
 
 #### Newest archive
 
+Get the latest(recent most) archive for an URL. Flag : `--newest`
+
 ```bash
 $ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest
-https://web.archive.org/web/20200606044708/https://en.wikipedia.org/wiki/YouTube
+Archive URL:
+https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
