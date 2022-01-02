@@ -94,7 +94,7 @@ JSON response:
 
 This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
-Time used by the [Internet Archive](https://archive.org/)'s [Wayback Machine](https://archive.org/web/) is [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
+Time used by the [Internet Archive](https://archive.org/)'s [Wayback Machine](https://archive.org/web/) is in [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
 
 ```bash
 $ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8
