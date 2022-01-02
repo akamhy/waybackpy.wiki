@@ -7,7 +7,6 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 * [Oldest archive URL](#oldest-archive)
 * [Newest archive URL](#newest-archive)
 * [Archive near specified time](#archive-near-time)
-* [Get the source code](#get-the-source-code)
 * [Fetch all the URLs that the Wayback Machine knows for a domain](#fetch-all-the-urls-that-the-wayback-machine-knows-for-a-domain)
 
 #### Save
@@ -75,16 +74,6 @@ https://web.archive.org/web/20120512134743/http://www.facebook.com/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNear></sub>
 
-#### Get the source code
-
-```bash
-waybackpy --url google.com --user_agent "my-unique-user-agent" --get url # Prints the source code of the URL
-waybackpy --url google.com --user_agent "my-unique-user-agent" --get oldest # Prints the source code of the oldest archive
-waybackpy --url google.com --user_agent "my-unique-user-agent" --get newest # Prints the source code of the newest archive
-waybackpy --url google.com --user_agent "my-unique-user-agent" --get save # Save a new archive on Wayback machine then print the source code of this archive.
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashGet></sub>
 
 #### Fetch all the URLs that the Wayback Machine knows for a domain
 
