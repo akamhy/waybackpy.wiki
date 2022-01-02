@@ -53,6 +53,16 @@ Archive URL:
 https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
 ```
 
+Use the `--json` flag to get the availability API's JSON response.
+
+```bash
+$ waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest --json
+Archive URL:
+https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
+JSON response:
+{"url": "https://en.wikipedia.org/wiki/SpaceX", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX", "timestamp": "20040803000845"}}, "timestamp": "199401021436"}
+```
+
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashOldest></sub>
 
 #### Newest archive
