@@ -1,5 +1,16 @@
-# Save API
+There are 3 public APIs (Save, Availability, and CDX) of the Wayback Machine, this page contains basic information about these 3 APIs.
 
-# Availablity API
+## Save API
 
-# CDX API 
+  - Endpoint: <https://web.archive.org/save/>
+
+
+## Availability API
+
+  - Endpoint: <https://archive.org/wayback/available>
+
+
+
+## CDX API 
+
+  - Endpoint: <https://web.archive.org/cdx/search/cdx>
