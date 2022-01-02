@@ -6,7 +6,6 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 * [Saving webpage](#save)
 * [Oldest archive URL](#oldest-archive)
 * [Newest archive URL](#newest-archive)
-* [JSON response of API](#get-json-data-of-avaialblity-api)
 * [Total archives](#total-number-of-archives)
 * [Archive near specified time](#archive-near-time)
 * [Get the source code](#get-the-source-code)
@@ -66,19 +65,6 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
 
-#### Get JSON data of avaialblity API
-
-```bash
-waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --json
-
-```
-
-```javascript
-{'archived_snapshots': {'closest': {'timestamp': '20201007132458', 'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20201007132458/https://en.wikipedia.org/wiki/SpaceX'}}, 'url': 'https://en.wikipedia.org/wiki/SpaceX'}
-
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashJSON></sub>
 
 #### Total number of archives
 
