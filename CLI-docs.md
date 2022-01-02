@@ -11,7 +11,7 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 
 #### Save
 
-This feature uses Wayback Machine's [Save API](wiki/Wayback-Machine-APIs#save-api).
+This feature uses Wayback Machine's [Save API](./Wayback-Machine-APIs#save-api).
 
 Often while saving a link on Wayback Machine, the link returned is cached and not recently saved. If cached save is False it implies that a new archive was created because of our save request and if cached save is True then the Wayback Machine returned an older archive that was saved before the made the request.
 
