@@ -43,7 +43,7 @@ Save API headers:
 
 #### Oldest archive
 
-This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
+This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
 The oldest archive for a webpage can be very useful, to get the oldest archive use `--oldest` flag.
 
@@ -57,9 +57,9 @@ https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/Space
 
 #### Newest archive
 
-This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
+This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
-Get the latest(recent most) archive for an URL. Flag : `--newest`
+Get the latest(recent most) archive for an URL. Flag: `--newest`
 
 ```bash
 $ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest
@@ -72,7 +72,7 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 #### Archive near time
 
-This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
+This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
 
 ```bash
 $ waybackpy --url facebook.com --user_agent "my-unique-user-agent" --near --year 2012 --month 5 --day 12
