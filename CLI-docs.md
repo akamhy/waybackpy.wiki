@@ -11,6 +11,8 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 
 #### Save
 
+This feature uses Wayback Machine's [Save API](../Wayback-Machine-APIs#save-api).
+
 Often while saving a link on Wayback Machine, the link returned is cached and not recently saved. If cached save is False it implies that a new archive was created because of our save request and if cached save is True then the Wayback Machine returned an older archive that was saved before the made the request.
 
 Waybackpy checks the timestamp of the returned archive to determine the cache status.
@@ -41,6 +43,8 @@ Save API headers:
 
 #### Oldest archive
 
+This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
+
 The oldest archive for a webpage can be very useful, to get the oldest archive use `--oldest` flag.
 
 ```bash
@@ -52,6 +56,8 @@ https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/Space
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashOldest></sub>
 
 #### Newest archive
+
+This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
 
 Get the latest(recent most) archive for an URL. Flag : `--newest`
 
@@ -65,6 +71,8 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 
 #### Archive near time
+
+This feature uses Wayback Machine's [Availability API](../Wayback-Machine-APIs#availability-api).
 
 ```bash
 $ waybackpy --url facebook.com --user_agent "my-unique-user-agent" --near --year 2012 --month 5 --day 12
