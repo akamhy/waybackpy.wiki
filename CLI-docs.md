@@ -19,17 +19,21 @@ Waybackpy checks the timestamp of the returned archive to determine the cache st
 
 The following example does not print the save API response headers, to output the headers use `--headers` flag.
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/Social_media" --user_agent "my-unique-user-agent" --save
+waybackpy --url "https://en.wikipedia.org/wiki/Social_media" --user_agent "my-unique-user-agent" --save
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20220101114012/https://en.wikipedia.org/wiki/Social_media
 Cached save:
 False
 ```
 
-Header (`--headers`) flag in action
+Headers (`--headers`) flag in action
 
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/Social_media" --user_agent "my-unique-user-agent" --save --headers
+waybackpy --url "https://en.wikipedia.org/wiki/Social_media" --user_agent "my-unique-user-agent" --save --headers
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20220102104608/https://en.wikipedia.org/wiki/Social_media
 Cached save:
@@ -48,7 +52,9 @@ This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#av
 The oldest archive for a webpage can be very useful, to get the oldest archive use `--oldest` flag.
 
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest
+waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
 ```
@@ -56,7 +62,9 @@ https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/Space
 Use the `--json` flag to get the availability API's JSON response.
 
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest --json
+waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest --json
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
 JSON response:
@@ -72,7 +80,9 @@ This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#av
 Get the latest(recent most) archive for an URL. Flag: `--newest`
 
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest
+waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 ```
@@ -80,7 +90,9 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 Use the `--json` flag to get the availability API's JSON response.
 
 ```bash
-$ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest --json
+waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest --json
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20220102124306/https://en.wikipedia.org/wiki/YouTube
 JSON response:
@@ -97,7 +109,9 @@ This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#av
 Time used by the [Internet Archive](https://archive.org/)'s [Wayback Machine](https://archive.org/web/) is in [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
 
 ```bash
-$ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8
+waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8
+```
+```bash
 Archive URL:
 https://web.archive.org/web/20080808014003/http://www.google.com:80/
 ```
