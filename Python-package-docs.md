@@ -1,4 +1,4 @@
-You are currently reading **waybackpy docs to use it as a python module**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
+You are currently reading **waybackpy docs to use it as a python package**. If you want to use waybackpy as CLI tool visit our [CLI docs](https://github.com/akamhy/waybackpy/wiki/CLI-docs).
 
 --------------------------------------------------------
 
@@ -41,11 +41,6 @@ You are currently reading **waybackpy docs to use it as a python module**. If yo
 >>> timestamp
 datetime.datetime(2021, 1, 12, 12, 40, 26, 767263)
 >>> 
->>> archive.get() # get the source code of this nascent archive
-'<!DOCTYPE html>\n<html class="client-nojs" lang="en" dir="ltr">\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'www
-... Lots of text
-\n  exclusion.robots: 0.113\n  exclusion.robots.policy: 0.104\n  RedisCDXSource: 7.363\n  esindex: 0.011\n  LoadShardBlock: 106.572 (3)\n  PetaboxLoader3.datanode: 92.368 (4)\n  CDXLines.iter: 22.139 (3)\n  load_resource: 95.684\n  PetaboxLoader3.resolve: 38.23\n-->'
->>>
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
