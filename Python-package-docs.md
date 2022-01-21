@@ -117,10 +117,6 @@ datetime.datetime(1998, 11, 11, 18, 45, 51)
 >>> len(archive) # <class 'int'> Here len is (date of archive - todays date) in days
 8097
 >>> 
->>> archive.get() # source of the oldest archive of google.com
-'<script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app12.us.archive.org\';v.server_ms=2562;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8"></script>\n<script type="text/javascript" src="/_static/js/wombat.js?v=cRqOKCOw" charset="utf-8"></script>\n<script type="text/javascript">\n  __wm.init("https://web.archive.org/web");\n  __wm.wombat("http://google.com:80/","19981111184551","https://web.archive.org/","web","/_static/",\n\t      "910809951");\n</script>\n<link rel="stylesheet" type="text/css" href="/_static/css/banner-styles.css?v=bsmaklHF" />\n<link rel="stylesheet" type="text/css" href="/_static/css/iconochive.css?v=qtvMKcIJ" />\n<!-- End Wayback Rewrite JS Include -->\n<h1>Welcome to Google</h1>\n<a href="https://web.archive.org/web/19981111184551/http://google.stanford.edu/">Google Search Engine Prototype</a><br>\n<a href="https://web.archive.org/web/19981111184551/http://alpha.google.com/">\nMight-work-some-of-the-time-prototype that is much more up to date.</a>\n\n<!--\n     FILE ARCHIVED ON 18:45:51 Nov 11, 1998 AND RETRIEVED FROM THE\n     INTERNET ARCHIVE ON 13:02:34 Jan 12, 2021.\n     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.\n\n     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.\n     SECTION 108(a)(3)).\n-->\n<!--\nplayback timings (ms):\n  load_resource: 99.357\n  RedisCDXSource: 4.949\n  exclusion.robots.policy: 0.124\n  LoadShardBlock: 2241.633 (6)\n  PetaboxLoader3.datanode: 2162.682 (7)\n  esindex: 0.01\n  CDXLines.iter: 188.262 (3)\n  exclusion.robots: 0.135\n  PetaboxLoader3.resolve: 37.029\n-->'
->>> 
->>> 
 
 ```
 
@@ -153,11 +149,6 @@ datetime.datetime(2021, 1, 12, 13, 1, 9)
 >>> len(archive) # <class 'int'>
 0
 >>> 
->>> archive.get()
-'<!DOCTYPE html>\n<html lang="en" id="facebook" class="no_js">\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app39.us.archive.org\';v.server_ms=617;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8"></script>\n<script type="text/javascript" src="/_static/js/wombat.js?v=cRqOKCOw" charset="utf-8"></script>\n<script type="text/javascript">\n  __wm.init("https://web.archive.org/web");\n  __wm.wombat("https://www.facebook.com/","20210112130109","https://web.archive.org/","web","/_static/",\n\t    
-...
-\n  RedisCDXSource: 18.667\n  exclusion.robots: 0.247\n  PetaboxLoader3.datanode: 272.07 (6)\n  CDXLines.iter: 24.723 (3)\n  load_resource: 115.351\n  exclusion.robots.policy: 0.226\n  esindex: 0.017\n  LoadShardBlock: 374.921 (6)\n-->'
->>> 
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
@@ -187,11 +178,7 @@ datetime.datetime(2010, 1, 14, 5, 14, 36)
 >>> len(github_archive_near_2010) # <class 'int'>
 4016
 >>> 
->>> github_archive_near_2010.get()
-'\n\n<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"\n  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n\n<html 
-...
-PetaboxLoader3.datanode: 214.642 (7)\n  RedisCDXSource: 11.036\n  CDXLines.iter: 179.035 (3)\n  load_resource: 75.475\n  LoadShardBlock: 1014.357 (6)\n  PetaboxLoader3.resolve: 57.963 (2)\n-->'
->>> 
+
 >>> 
 >>> github_archive_near_2018_4th_july_9_2_am = wayback.near(year=2018, month=7, day=4, hour=9, minute=2)
 >>> # NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
@@ -230,36 +217,6 @@ datetime.datetime(2008, 5, 14, 21, 1, 48)
 
 -------------------------------------------------------------------------------------------
 
-#### Get the content of webpage using get()
-
-```python
->>> import waybackpy
->>> 
->>> url = "https://stackoverflow.com/"
->>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36"
->>> 
->>> wayback = waybackpy.Url(url, user_agent)
->>> 
->>> archive = wayback.oldest()
->>> archive.get()
-'\n<html>\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app12.us.archive.org\';v.server_ms=1979;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8"></script>\n<script type="text/javascript" src="/_static/js/wombat.js?v=cRqOKCOw" charset="utf-8"></script>\n<script type="text/javascript">\n  __wm.init("https://web.archive.org/web");\n  __wm.wombat("http://www.stackoverflow.com:80/","20040203071020","https://web.archive.org/","web","/_static/",\n\t      "1075792220");\n</script>\n<link rel="stylesheet" type="text/css" href="/_static/css/banner-styles.css?v=bsmaklHF" />\n<link rel="stylesheet" type="text/css" href="/_static/css/iconochive.css?v=qtvMKcIJ" />\n<!-- End Wayback Rewrite JS Include -->\n\n<link rel="SHORTCUT ICON" href="/web/20040203071020im_/http://www.stackoverflow.com/favicon.ico">\n<title>-  - stackoverflow.com</title>\n\n<script>\n<!--\n    var scrmsg = "               BuyDomains.com--The World\'s Leading Domain Market.........Best Prices & Free Services"; \n    var scrspacer = " "; \n    var scrpos = 0; \n    function ScrollMessage() \n    { \n        window.status = scrmsg.substring(scrpos, scrmsg.length) + scrspacer + \n            scrmsg.substring(0,scrpos); \n        scrpos++; \n        if (scrpos > scrmsg.length) scrpos = 0; \n        window.setTimeout("ScrollMessage()", 150); \n    } \n\n    ScrollMessage(); \n\n    var msg="BuyDomains.com - The World Leader in Virtual Real Estate - Business Starts Here - ";\n    var speed=200;\n\n    function ScrollTitle() {\n        document.title=msg;\n        msg=msg.substring(1,msg.length)+msg.charAt(0);\n        setTimeout("ScrollTitle()",speed);\n    }\n    ScrollTitle();\n    //-->\n    </script> \n\n<meta name="revisit-after" content="30days">\n<meta name="robots" content="follow,index">\n<meta name="keywords" content="stackoverflow">\n<meta name="description" content="Information and resources for ">\n</head>\n<frameset rows="0,95,0,*" scrolling="no" framespacing="0" frameborder="no" noresize border="0" framespacing="0">\n    <frame name="ads" src="/web/20040203071020fw_/http://www.stackoverflow.com/blue.html" marginwidth="0" marginheight="0" frameborder="no" scrolling="no" noresize>\n    <frame name="nav1" src="/web/20040203071020fw_/http://www.stackoverflow.com/nav1.jsp?domain=stackoverflow.com&amp;pop=true" marginwidth="0" marginheight="0" frameborder="no" scrolling="no" noresize>\n    <frame name="nav2" src="/web/20040203071020fw_/http://www.stackoverflow.com/blue.html" marginwidth="0" marginheight="0" frameborder="no" scrolling="no" noresize>\n\n    <frame name="body" src="/web/20040203071020fw_/http://www.stackoverflow.com/count.jsp?referrer=&amp;host=stackoverflow.com×tamp=1075792220571" marginwidth="0" marginheight="0" frameborder="no" noresize>\n\n</frameset>\n\n<noframes>\n\n<p>Information and resources for  stackoverflow Information and resources for .</p>\n<p>stackoverflow Information and resources for .</p>\n<p>Information and resources for  stackoverflow.</p>\n\n<a href="https://web.archive.org/web/20040203071020/http://www.stackoverflow.com/" title="stackoverflow">\n    stackoverflow\n</a>\n<a href="https://web.archive.org/web/20040203071020/http://www.stackoverflow.com/" title="stackoverflow">\n    <img alt="stackoverflow" src="/web/20040203071020im_/http://www.stackoverflow.com/stackoverflow.gif">\n</a>\n\n<a href="https://web.archive.org/web/20040203071020/http://www.stackoverflow.com/" title="">\n    \n</a>\n<a href="https://web.archive.org/web/20040203071020/http://www.stackoverflow.com/" title="">\n    <img alt="" src="/web/20040203071020im_/http://www.stackoverflow.com/.gif">\n</a>\n\n\n</noframes>\n\n</html> \n<!--\n     FILE ARCHIVED ON 07:10:20 Feb 03, 2004 AND RETRIEVED FROM THE\n     INTERNET ARCHIVE ON 13:33:21 Jan 12, 2021.\n     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.\n\n     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.\n     SECTION 108(a)(3)).\n-->\n<!--\nplayback timings (ms):\n  load_resource: 287.868\n  RedisCDXSource: 4.243\n  exclusion.robots.policy: 0.191\n  LoadShardBlock: 266.918 (3)\n  captures_list: 1573.73\n  esindex: 0.017\n  CDXLines.iter: 100.487 (3)\n  PetaboxLoader3.datanode: 258.079 (4)\n  exclusion.robots: 0.209\n  PetaboxLoader3.resolve: 62.955\n-->'
->>> 
->>> 
->>> archive = wayback.newest()
->>> archive.archive_url
-'https://web.archive.org/web/20210112125911/https://stackoverflow.com/'
->>> 
->>> archive.get()
-'\n<html>\n<head><script src="//archive.org/includes/analytics.js?v=cf34f82" type="text/javascript"></script>\n<script type="text/javascript">window.addEventListener(\'DOMContentLoaded\',function(){var v=archive_analytics.values;v.service=\'wb\';v.server_name=\'wwwb-app12.us.archive.org\';v.server_ms=1979;archive_analytics.send_pageview({});});</script><script type="text/javascript" src="/_static/js/playback.bundle.js?v=SOX25l-I" charset="utf-8">
-...
-PetaboxLoader3.datanode: 92.613 (4)\n  RedisCDXSource: 1.051\n  exclusion.robots: 0.137\n  load_resource: 99.777\n  CDXLines.iter: 94.078 (3)\n  exclusion.robots.policy: 0.127\n  esindex: 0.01\n  LoadShardBlock: 285.892 (3)\n  captures_list: 1410.006\n-->'
->>> 
-
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyGetExample#main.py></sub>
-
--------------------------------------------------------------------------------------------
 
 #### Count total archives for an URL using total_archives()
 
