@@ -124,24 +124,36 @@ datetime.datetime(2008, 1, 14, 11, 54, 58)
 
   - To include URLs from subdomain set subdomain=True
 
+Please note that known_urls is built on top of the CDX API interface and you can do much more if you can master using the CDX API interface.
+
 ```python
-import waybackpy
-
-URL = "akamhy.github.io"
-UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B435 Safari/600.1.4"
-
-wayback = waybackpy.Url(url=URL, user_agent=UA)
-
-known_urls = wayback.known_urls(subdomain=False) # <class 'list'>
-
-print(known_urls)
-```
-
-```bash
-['http://akamhy.github.io',
-'https://akamhy.github.io/waybackpy/',
-'https://akamhy.github.io/waybackpy/assets/css/style.css?v=a418a4e4641a1dbaad8f3bfbf293fad21a75ff11',
-'https://akamhy.github.io/waybackpy/assets/css/style.css?v=f881705d00bf47b5bf0c58808efe29eecba2226c']
+>>> import waybackpy
+>>> user_agent = "This is an example user agent"
+>>> url = "pypi.org"
+>>> wayback = waybackpy.Url(url=url, user_agent=user_agent)
+>>> known_urls = wayback.known_urls(subdomain=False)
+>>> for url in known_urls:
+...     print(url)
+... 
+https://pypi.org/project/coralillo/1.0.0/
+https://pypi.org/project/coralillo/1.0.1/
+https://pypi.org/project/coraline-eda/
+https://pypi.org/project/coralinedb/
+https://pypi.org/project/coralogix/
+https://pypi.org/project/coralogix/0.2.5.10/
+https://pypi.org/project/coralogix/0.2.6.0/
+.
+. # Millions of other URLs redacted from the output for readability and size limit of this GitHub wiki page
+.
+https://pypi.org/project/coralogix/0.2.6.5/
+https://pypi.org/project/coralogix/0.2.6.6/
+https://pypi.org/project/corappo/
+https://pypi.org/project/coras/
+https://pypi.org/project/corax/
+https://pypi.org/project/cord-19-tools/
+https://pypi.org/project/cord-robot/
+https://pypi.org/project/cord-workflow-controller-client/
+https://pypi.org/project/corda/
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyKnownURLsToWayBackMachineExample#main.py></sub>
