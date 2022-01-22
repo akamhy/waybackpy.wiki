@@ -4,7 +4,7 @@ You are currently reading **waybackpy docs to use it as a python package**. If y
 
 ## Contents
 
-* [Archiving/Saving a webpage](#archiving-or-saving-a-webpage)
+* [Saving a webpage](#archiving-or-saving-a-webpage)
   * [Exception/Error Handling](#exceptionerror-handling)
 * [Retrieve archive of webpage](#retrieve-archive-of-webpage)
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
