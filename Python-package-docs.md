@@ -10,7 +10,6 @@ You are currently reading **waybackpy docs to use it as a python package**. If y
   * [Get the oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Get the newest/latest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
   * [Retrieving archive close to a specified time (year, month, day, hour, and minute) or unix timestamp](#retrieving-archive-close-to-a-specified-year-month-day-hour-and-minute-or-unix-timestamp-using-near)
-* [Count total number of archives for a webpage](#count-total-archives-for-an-url-using-total_archives)
 * [List of URLs that Wayback Machine knows and has archived for a domain name](#list-of-urls-that-wayback-machine-knows-and-has-archived-for-a-domain-name)
 * [CDX Server API](#cdx-server-api)
   * [Basic usage](#basic-usage)
@@ -163,27 +162,6 @@ datetime.datetime(2008, 1, 14, 11, 54, 58)
 
 -------------------------------------------------------------------------------------------
 
-
-#### Count total archives for an URL using total_archives()
-
-```python
->>> 
->>> import waybackpy
->>> 
->>> URL = "https://en.wikipedia.org/wiki/Python (programming language)"
->>> UA = "Mozilla/5.0 (iPad; CPU OS 8_1_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B435 Safari/600.1.4"
->>> 
->>> wayback = waybackpy.Url(url=URL, user_agent=UA)
->>> 
->>> total_archives = wayback.total_archives() # <class 'int'>
->>> total_archives
-2550
->>> 
-```
-
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyTotalArchivesExample></sub>
-
--------------------------------------------------------------------------------------------
 
 #### List of URLs that Wayback Machine knows and has archived for a domain name
 
