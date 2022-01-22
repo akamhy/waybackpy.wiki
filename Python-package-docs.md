@@ -93,30 +93,18 @@ Header:
 ##### Retrieving the oldest archive for an URL using oldest()
 
 ```python
->>> 
->>> 
->>> import waybackpy
->>> 
->>> url = "https://www.google.com/"
->>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
->>> 
->>> wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
->>> 
->>> archive = wayback.oldest() # <class 'waybackpy.wrapper.Url'>
->>> 
->>> archive.archive_url # <class 'str'>
+>>> from waybackpy import WaybackMachineAvailabilityAPI
+>>> url = "https://www.google.com"
+>>> user_agent = "Any-user-agent-you-want"
+>>> availability_api = WaybackMachineAvailabilityAPI(url, user_agent)
+>>> availability_api.oldest()
+https://web.archive.org/web/19981111184551/http://google.com:80/
+>>> availability_api.archive_url
 'https://web.archive.org/web/19981111184551/http://google.com:80/'
->>> 
->>> archive.timestamp # <class 'datetime.datetime'>
+>>> availability_api.JSON
+{'url': 'https://www.google.com', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/19981111184551/http://google.com:80/', 'timestamp': '19981111184551'}}, 'timestamp': '199401221029'}
+>>> availability_api.timestamp()
 datetime.datetime(1998, 11, 11, 18, 45, 51)
->>> 
->>> archive.JSON # <class 'dict'>
-{'url': 'https://www.google.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/19981111184551/http://google.com:80/', 'status': '200', 'timestamp': '19981111184551', 'available': True}}, 'timestamp': '199401121300'}
->>> 
->>> len(archive) # <class 'int'> Here len is (date of archive - todays date) in days
-8097
->>> 
-
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyOldestExample></sub>
