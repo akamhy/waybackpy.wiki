@@ -163,55 +163,30 @@ This CDX server API doc is derived from the <https://github.com/internetarchive/
 
 ##### Basic usage
 
+The following code snippet should print all archives with <https://github.com/akamhy/> as prefix as we are using the wildcard "*".
 ```python
-from waybackpy import Cdx
+from waybackpy import WaybackMachineCDXServerAPI
 url = "https://github.com/akamhy/*"
-user_agent = "Your-apps-user-agent"
+user_agent = "Your-user-agent"
 
-cdx = Cdx(url=url, user_agent=user_agent)
+cdx = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent)
 snapshots = cdx.snapshots()
 
-def snapshot_printer(i, snapshot):
-    """
-    This function is not necessary but we are using it to print the output nicely.
-    """
-    urlkey = snapshot.urlkey
-    timestamp = snapshot.timestamp
-    original = snapshot.original
-    mimetype = snapshot.mimetype
-    statuscode = snapshot.statuscode
-    digest = snapshot.digest
-    length = snapshot.length
-    archive_url = snapshot.archive_url
-    datetime_timestamp = snapshot.datetime_timestamp
-    text = (
-        "\n\n"
-        "%d\n"
-        " urlkey : %s\n"
-        " timestamp : %s\n"
-        " original : %s\n"
-        " mimetype : %s\n"
-        " statuscode : %s\n"
-        " digest : %s\n"
-        " length : %s\n"
-        " archive_url : %s\n"
-        " datetime_timestamp : %s\n"
-    ) % (
-        i, 
-        urlkey, 
-        timestamp, 
-        original, 
-        mimetype, 
-        statuscode,
-        digest,
-        length,
-        archive_url,
-        datetime_timestamp,
-        )
-    print(text)
+for snapshot in snapshots:
+    print(snapshot)
+```
 
-for i, snapshot in  enumerate(snapshots, start =1):
-    snapshot_printer(i, snapshot)
+```bash
+com,github)/akamhy/antispam 20210113054521 https://github.com/akamhy/antispam text/html 404 DOVRV3NM56PCPIQ2IH2RUINLRDDFXXZO 17318
+com,github)/akamhy/dhashpy 20211001180207 https://github.com/akamhy/dhashpy text/html 200 56W6EQISXHZ4PXBCRN7G7ZGWPV2YEMQG 37087
+com,github)/akamhy/dhashpy/code_menu_contents/main 20211001180209 https://github.com/akamhy/dhashpy/code_menu_contents/main text/html 200 TC4HVXHKIJIZVWOUIT2NP6M6CE7KGB4S 4929
+.
+. # Many URLs redacted for readability
+.
+com,github)/akamhy/waybackpy/workflows/ci/badge.svg 20211029162652 https://github.com/akamhy/waybackpy/workflows/CI/badge.svg warc/revisit - W3FRZ5W6JL4BXITTRZNIKH4YD5D7XCIA 1372
+com,github)/akamhy/waybackpy/workflows/ci/badge.svg 20211208051152 https://github.com/akamhy/waybackpy/workflows/CI/badge.svg warc/revisit - W3FRZ5W6JL4BXITTRZNIKH4YD5D7XCIA 1371
+com,github)/akamhy/youtubereviewbot 20200909031810 https://github.com/akamhy/YouTubeReviewBot text/html 404 K6CZ667YBWFMRSN3OKTPDD4HQS66TM3U 89082
+
 ```
 
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
