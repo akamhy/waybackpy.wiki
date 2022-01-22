@@ -129,63 +129,34 @@ datetime.datetime(2022, 1, 22, 7, 0, 41)
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
 
 
-##### Retrieving archive close to a specified year, month, day, hour, and a minute or UNIX timestamp using near()
+##### Retrieving archive close to a specified year, month, day, hour, and a minute or a UNIX timestamp using near()
 
 ```python
->>> 
->>> 
->>> from waybackpy import Url
->>> 
->>> url = "https://github.com/"
->>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:38.0) Gecko/20100101 Firefox/38.0"
->>> 
->>> wayback = Url(url, user_agent)
->>> 
->>> github_archive_near_2010 = wayback.near(year=2010)
->>> 
->>> github_archive_near_2010.archive_url # <class 'str'>
-'https://web.archive.org/web/20100114051436/http://github.com:80/'
->>> github_archive_near_2010.timestamp # <class 'datetime.datetime'>
-datetime.datetime(2010, 1, 14, 5, 14, 36)
->>> github_archive_near_2010.JSON # <class 'dict'>
-{'url': 'https://github.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20100114051436/http://github.com:80/', 'status': '200', 'timestamp': '20100114051436', 'available': True}}, 'timestamp': '201001121312'}
->>> 
->>> len(github_archive_near_2010) # <class 'int'>
-4016
->>> 
+>>> from waybackpy import WaybackMachineAvailabilityAPI
+>>> url = "https://www.facebook.com/zuck"
+>>> user_agent = "YOUR USER AGENT"
+>>> availability_api = WaybackMachineAvailabilityAPI(url, user_agent=user_agent)
+>>> availability_api.near(year=2012, month=10, day=29, hour=12, minute=16)
+https://web.archive.org/web/20121029122242/https://www.facebook.com/zuck
+>>> availability_api.JSON
+{'url': 'https://www.facebook.com/zuck', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20121029122242/https://www.facebook.com/zuck', 'timestamp': '20121029122242'}}, 'timestamp': '201210291216'}
+>>> availability_api.timestamp()
+datetime.datetime(2012, 10, 29, 12, 22, 42)
+```
 
->>> 
->>> github_archive_near_2018_4th_july_9_2_am = wayback.near(year=2018, month=7, day=4, hour=9, minute=2)
->>> # NOTICE : Do not pad the day, hour and minute etc, they must be integers <class 'int'>
-... 
->>> 
->>> archive_url = github_archive_near_2018_4th_july_9_2_am.archive_url # <class 'str'>
->>> timestamp = github_archive_near_2018_4th_july_9_2_am.timestamp # <class 'datetime.datetime'>
->>> json_res = github_archive_near_2018_4th_july_9_2_am.JSON # <class 'dict'>
->>> days_old = len(github_archive_near_2018_4th_july_9_2_am) # <class 'int'>
->>> 
->>> archive_url
-'https://web.archive.org/web/20180704090245/https://github.com/'
->>> timestamp
-datetime.datetime(2018, 7, 4, 9, 2, 45)
->>> json_res
-{'url': 'https://github.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20180704090245/https://github.com/', 'status': '200', 'timestamp': '20180704090245', 'available': True}}, 'timestamp': '201807040902'}
->>> 
->>> days_old
-923
->>>
->>> 
->>> unix_ts = 1200144258 # you can pass str, int or float.
->>> archive = wayback.near(unix_timestamp=unix_ts)
->>> 
->>> archive.archive_url
-'https://web.archive.org/web/20080514210148/http://github.com/'
->>> 
->>> archive.timestamp
-datetime.datetime(2008, 5, 14, 21, 1, 48)
->>> 
->>> 
-
+```python
+>>> import waybackpy
+>>> url = "https://www.google.com" 
+>>> unix_time = 1200144258 # you can pass str, int or float.
+>>> availability_api = waybackpy.WaybackMachineAvailabilityAPI(url)
+>>> availability_api.near(unix_timestamp=unix_time)
+https://web.archive.org/web/20080114115458/http://www.google.com/
+>>> availability_api.archive_url
+'https://web.archive.org/web/20080114115458/http://www.google.com/'
+>>> availability_api.timestamp()
+datetime.datetime(2008, 1, 14, 11, 54, 58)
+>>> availability_api.JSON
+{'url': 'https://www.google.com', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20080114115458/http://www.google.com/', 'timestamp': '20080114115458'}}, 'timestamp': '20080112132418'}
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNearExample></sub>
