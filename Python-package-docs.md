@@ -5,7 +5,6 @@ You are currently reading **waybackpy docs to use it as a python package**. If y
 ## Contents
 
 * [Saving a webpage](#archiving-or-saving-a-webpage)
-  * [Exception/Error Handling](#exceptionerror-handling)
 * [Retrieve webpage archives](#retrieve-archive-of-webpage)
   * [Oldest archive of a webpage](#retrieving-the-oldest-archive-for-an-url-using-oldest)
   * [Newest archive of a webpage](#retrieving-the-newest-archive-for-an-url-using-newest)
@@ -42,48 +41,6 @@ datetime.datetime(2022, 1, 22, 10, 20, 14)
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
-
-##### Exception/Error Handling 
-
-- Sometimes the Wayback Machine may deny your archiving requests and not save the webpage. waybackpy will raise 'WaybackError' if your request failed.
-
-```python
->>> 
->>> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit" # This webpage doesn't exist (404), therefore can't archive.
->>> user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
->>> wayback = waybackpy.Url(url, user_agent)
->>> archive = wayback.save()
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/home/akamhy/.pyenv/versions/3.5.3/lib/python3.5/site-packages/waybackpy/wrapper.py", line 141, in save
-    self._archive_url = "https://" + _archive_url_parser(response.headers, self.url)
-  File "/home/akamhy/.pyenv/versions/3.5.3/lib/python3.5/site-packages/waybackpy/utils.py", line 223, in _archive_url_parser
-    "of waybackpy.\nHeader:\n%s" % (url, __version__, str(header))
-waybackpy.exceptions.WaybackError: No archive URL found in the API response. If 'https://github.com/akamhy/waybackpy/this-page-doesn't-exit' can be accessed via your web browser then either this version of waybackpy (2.4.1) is out of date or WayBack Machine is malfunctioning. Visit 'https://github.com/akamhy/waybackpy' for the latest version of waybackpy.
-Header:
-{'X-NA': '0', 'Content-Type': 'text/html; charset=utf-8', 'Date': 'Tue, 12 Jan 2021 12:53:21 GMT', 'X-NID': '-', 'Transfer-Encoding': 'chunked', 'X-ts': '523', 'Connection': 'keep-alive', 'Server': 'nginx/1.15.8', 'Cache-Control': 'no-cache', 'X-Tr': '6049', 'X-RL': '0', 'X-App-Server': 'wwwb-app52', 'X-Page-Cache': 'MISS'}
->>> 
-
-````
-
-* You can handle it (WaybackError) using a try-except block.
-
-```python
->>> 
->>> import waybackpy
->>> from waybackpy.exceptions import WaybackError
->>> url = "https://github.com/akamhy/waybackpy/this-page-doesn't-exit"
->>> user_agent = "Mozilla/5.0 (Windows NT 5.1; rv:40.0) Gecko/20100101 Firefox/40.0"
->>> 
->>> wayback = waybackpy.Url(url, user_agent)
->>> 
->>> try:
-...      archive = wayback.save()
-... except WaybackError as e:
-...     pass # handle as you like!
-... 
->>> 
-```
 
 -------------------------------------------------------------------------------------------
 
