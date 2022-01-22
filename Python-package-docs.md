@@ -113,29 +113,17 @@ datetime.datetime(1998, 11, 11, 18, 45, 51)
 ##### Retrieving the newest archive for an URL using newest()
 
 ```python
->>> 
 >>> import waybackpy
->>> 
->>> url = "https://www.facebook.com/"
->>> user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:40.0) Gecko/20100101 Firefox/40.0"
->>> 
->>> wayback = waybackpy.Url(url, user_agent) # <class 'waybackpy.wrapper.Url'>
->>> archive = wayback.newest() # <class 'waybackpy.wrapper.Url'>
-
->>> 
->>> archive.archive_url # <class 'str'>
-'https://web.archive.org/web/20210112130109/https://www.facebook.com/'
->>> 
->>> archive.timestamp # <class 'datetime.datetime'>
-datetime.datetime(2021, 1, 12, 13, 1, 9)
->>> 
->>> archive.JSON # <class 'dict'>
-{'url': 'https://www.facebook.com/', 'archived_snapshots': {'closest': {'url': 'http://web.archive.org/web/20210112130109/https://www.facebook.com/', 'status': '200', 'timestamp': '20210112130109', 'available': True}}, 'timestamp': '202101121306'}
->>> 
->>> 
->>> len(archive) # <class 'int'>
-0
->>> 
+>>> url = "https://www.eff.org"
+>>> availability_api = waybackpy.WaybackMachineAvailabilityAPI(url)
+>>> availability_api.newest()
+https://web.archive.org/web/20220122070041/https://www.eff.org/
+>>> availability_api.archive_url
+'https://web.archive.org/web/20220122070041/https://www.eff.org/'
+>>> availability_api.timestamp()
+datetime.datetime(2022, 1, 22, 7, 0, 41)
+>>> availability_api.JSON
+{'url': 'https://www.eff.org', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20220122070041/https://www.eff.org/', 'timestamp': '20220122070041'}}, 'timestamp': '20220122104234'}
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyNewestExample></sub>
