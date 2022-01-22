@@ -192,7 +192,7 @@ com,github)/akamhy/youtubereviewbot 20200909031810 https://github.com/akamhy/You
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
 
 ##### Url Match Scope
-The default behavior is to return matches for an exact URL. However, the CDX server can also return results matching a certain prefix, a certain host or all subdomains by using the match_type= param.
+The default behavior is to return matches for an exact URL. However, the CDX server can also return results matching a certain prefix, a certain host, or all sub-hosts by using the match_type= param.
 
   - `match_type=exact `  (default if omitted) will return results matching exactly archive.org/about/
   - `match_type=prefix ` will return results for all results under the path archive.org/about/
@@ -200,15 +200,17 @@ The default behavior is to return matches for an exact URL. However, the CDX ser
   - `match_type=domain ` will return results from host archive.org and all sub-hosts *.archive.org
 
 ```python
-from waybackpy import Cdx
+from waybackpy import WaybackMachineCDXServerAPI
 url = "archive.org/about/"
-user_agent = "Your-apps-user-agent"
+user_agent = "Your-user-agent"
 
-cdx = Cdx(url=url, user_agent=user_agent, match_type="prefix")
+cdx = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix")
+
 snapshots = cdx.snapshots()
 
 for snapshot in snapshots:
     print(snapshot.archive_url)
+
 ```
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
 
