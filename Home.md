@@ -19,20 +19,19 @@ waybackpy can be used as a python library and a CLI application. Choose one of t
   - Make sure that your changes pass the testing, read the following section to test your changes.
   - Wayback Machine API ain't much reliable, if your tests fails check if it's really because of your changes.
 
-### Tests
+### Testing
 
-test locally in two simple steps:
+Two easy steps:
 
-1) Install/update the testing/coverage tools 
-
+1) Create a new virtual environment and install `requirements-dev.txt`.
 ```bash
-pip install codecov pytest pytest-cov -U
+pip install -r requirements-dev.txt
 ```
 
 2) In repository root, run
 
 ```bash
-pytest --cov=waybackpy tests/
+pytest
 ```
 
 You can find the tests [here](https://github.com/akamhy/waybackpy/tree/master/tests).
