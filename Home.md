@@ -42,12 +42,10 @@ You can find the tests [here](https://github.com/akamhy/waybackpy/tree/master/te
 
 1. Increment version in `waybackpy/waybackpy/__version__.py`.
 
-2. Change the download_url in `waybackpy/setup.py`.
-
-3. Create release at <https://github.com/akamhy/waybackpy/releases/new>, fill the incremented version in 'Tag version' and version prepended with 'v' in 'Release Title'.<br>
+2. Create release at <https://github.com/akamhy/waybackpy/releases/new>, fill the incremented version in 'Tag version' and version prepended with 'v' in 'Release Title'.<br>
 Fill 'Describe the Release' with changes made and features added. Finally, hit the green 'Publish Release' button. 
 
-4. The workflow at <https://github.com/akamhy/waybackpy/blob/master/.github/workflows/python-publish.yml> will do the rest for you.
+3. The workflow at <https://github.com/akamhy/waybackpy/blob/master/.github/workflows/python-publish.yml> will do the rest for you.
 
 
 ## License
