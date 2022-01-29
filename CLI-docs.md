@@ -13,7 +13,7 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 
 #### PyPi
 
-webpage : https://pypi.python.org/waybackpy
+webpage: <https://pypi.python.org/project/waybackpy/>
 
 ```bash
 pip install waybackpy -U
