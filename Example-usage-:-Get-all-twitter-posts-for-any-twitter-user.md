@@ -4,7 +4,7 @@ Ever wanted to get all the URLs for all tweets including the deleted ones for a 
 > :warning: **NOTE**: I don't like politically-motivated witch-hunting and am a hundred percent against canceling someone for something they tweeted 10 years ago or if they were below 18. This is an educational post and I am not promoting the cancel culture in any way.
 
 
-Wayback Machine has three useful public APIs, SavePageNow API, Availability API, and the CDX API. For fetching all archived tweets by a user, we will be using the CDX API. What is CDX API? The wayback-cdx-server is a standalone HTTP servlet that serves the index that the wayback machine uses to lookup captures. The [index format is known as 'cdx'](http://archive.org/web/researcher/cdx_file_format.php) and contains various fields representing the capture, usually sorted by URL and date. The CDX server responds to GET requests and returns the CDX data. [[ref]](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server#intro-and-usage-1)
+Wayback Machine has three useful public APIs: SavePageNow API, Availability API, and the CDX API. For fetching all archived tweets by a user, we will be using the CDX API. What is CDX API? The wayback-cdx-server is a standalone HTTP servlet that serves the index that the wayback machine uses to lookup captures. The [index format is known as 'cdx'](http://archive.org/web/researcher/cdx_file_format.php) and contains various fields representing the capture, usually sorted by URL and date. The CDX server responds to GET requests and returns the CDX data. [[ref]](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server#intro-and-usage-1)
 
 ```python
 import waybackpy
