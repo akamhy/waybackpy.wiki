@@ -18,6 +18,9 @@ In the post, we will be using the Twitter user, [elonmusk](https://twitter.com/e
 
 ### Retrieving all archives of the Twitter profile of a user
 
+In this section, we will be retrieving all archives for the webpage at <https://twitter.com/elonmusk>.
+
+The `WaybackMachineCDXServerAPI` class is the interface for the CDX API. It can take many arguments including `url` and `user_agent`. We will be exploring others later in this post.
 
 ```python
 from waybackpy import WaybackMachineCDXServerAPI
