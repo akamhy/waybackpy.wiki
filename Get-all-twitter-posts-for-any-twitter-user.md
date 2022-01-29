@@ -40,6 +40,17 @@ The `snapshots` method of the `WaybackMachineCDXServerAPI` returns a generator, 
 
 ### Retrieving all archives for all posts by a Twitter user
 
-```python
+Notice the argument `prefix` passed to the keyword argument named `match_type`. This tells the CDX API to return the snapshots(archives) which have <https://twitter.com/elonmusk> as the prefix.
 
+```python
+from waybackpy import WaybackMachineCDXServerAPI
+
+user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
+url = "https://twitter.com/elonmusk"
+
+wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix") # prefix match enabled
+snapshots = wayback.snapshots() # <class 'generator'>
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
 ```
