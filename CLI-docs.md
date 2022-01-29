@@ -38,6 +38,8 @@ Often while saving a link on Wayback Machine, the link returned is cached and no
 
 Waybackpy checks the timestamp of the returned archive to determine the cache status.
 
+The archive URL is either parsed from the response header of the SavePageNow API or can also be the response URL itself, we employ three pattern matching checks to find the archive.
+
 The following example does not print the save API response headers, to output the headers use `--headers` flag.
 ```bash
 waybackpy --url "https://en.wikipedia.org/wiki/Social_media" --user_agent "my-unique-user-agent" --save
