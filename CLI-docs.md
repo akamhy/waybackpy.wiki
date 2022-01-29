@@ -13,6 +13,12 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 
 #### PyPi
 
+webpage : https://pypi.python.org/waybackpy
+
+```bash
+pip install waybackpy -U
+```
+
 #### Snap
 
 #### Arch User Repository (AUR)
