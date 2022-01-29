@@ -9,8 +9,10 @@ Wayback Machine has three useful public APIs: SavePageNow API, Availability API,
 What is CDX API? <br />
 The wayback-cdx-server is a standalone HTTP servlet that serves the index that the wayback machine uses to lookup captures. The [index format is known as 'cdx'](http://archive.org/web/researcher/cdx_file_format.php) and contains various fields representing the capture, usually sorted by URL and date. The CDX server responds to GET requests and returns the CDX data. [[ref]](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server#intro-and-usage-1)
 
-Before moving any further, let me plug waybackpy. Waybackpy is a Python package and a CLI tool that interfaces with the Wayback Machine API.
+Before moving any further, let me plug [waybackpy](https://github.com/akamhy/waybackpy). Waybackpy is a Python package and a CLI tool that interfaces with the Wayback Machine API.
 It is written primarily by me([akamhy](https://github.com/akamhy)) so yes, I have a conflict of interest with waybackpy.
+
+How to install waybackpy? Visit <https://github.com/akamhy/waybackpy#-installation>.
 
 In the post, we will be using the Twitter user, [elonmusk](https://twitter.com/elonmusk) for example code.
 
