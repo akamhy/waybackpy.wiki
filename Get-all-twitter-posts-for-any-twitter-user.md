@@ -16,17 +16,19 @@ How to install waybackpy? Visit <https://github.com/akamhy/waybackpy#-installati
 
 In the post, we will be using the Twitter user, [elonmusk](https://twitter.com/elonmusk) for example code.
 
-### Retrieving all archived twitter URLs for a user
+### Retrieving all archives of the Twitter profile of a user
+
 
 ```python
-import waybackpy
+from waybackpy import WaybackMachineCDXServerAPI
 
-user_agent = "This is an example user agent"
+user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
 url = "https://twitter.com/elonmusk"
 
-wayback = waybackpy.Url(url=url, user_agent=user_agent)
-known_urls = wayback.known_urls(subdomain=False)
+wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent) # only the exact match
 
-for url in known_urls:
-    print(url)
+snapshots = wayback.snapshots() # <class 'generator'>
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
 ```
