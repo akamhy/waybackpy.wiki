@@ -37,3 +37,9 @@ for snapshot in snapshots:
 ```
 
 The `snapshots` method of the `WaybackMachineCDXServerAPI` returns a generator, it returns a generator as we can run out of memory if we use a list. For some URLs like <https://www.google.com>, there are millions of archives.
+
+### Retrieving all archives for all posts by a Twitter user
+
+```python
+
+```
