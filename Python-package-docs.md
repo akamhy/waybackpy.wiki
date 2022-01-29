@@ -40,7 +40,7 @@ datetime.datetime(2022, 1, 22, 10, 20, 14)
 'https://web.archive.org/web/20220122102014/https://en.wikipedia.org/wiki/Multivariable_calculus'
 ```
 
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPySaveExample></sub>
+<sub>Try this out in your browser @ <https://replit.com/@akamhy/WaybackPySaveExample></sub>
 
 -------------------------------------------------------------------------------------------
 
