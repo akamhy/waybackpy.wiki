@@ -35,3 +35,5 @@ snapshots = wayback.snapshots() # <class 'generator'>
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+
+The `snapshots` method of the `WaybackMachineCDXServerAPI` returns a generator, it returns a generator as we can run out of memory if we use a list. For some URLs like <https://www.google.com>, there are millions of archives.
