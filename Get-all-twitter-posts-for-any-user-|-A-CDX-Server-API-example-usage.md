@@ -57,7 +57,7 @@ for snapshot in snapshots:
 
 But it contains a lot of duplicate archives for the same URLs. How do we remove the duplicate archives? Collapsing is a feature supported by the CDX server to remove duplicates from the API response. In the next section, we make the API not return multiple/duplicate archives for a post.
 
-### Making the CDX API not return multiple archives for URLs
+### Making the CDX API not return multiple archives for the same URL
 
 The `collapses` parameter of `WaybackMachineCDXServerAPI` class takes a list as an argument. See <https://github.com/akamhy/waybackpy/wiki/Python-package-docs#collapsing> for more info about collapsing.
 
