@@ -57,8 +57,21 @@ for snapshot in snapshots:
 
 But it contains a lot of duplicate archives for the same URLs. How do we remove the duplicate archives? Collapsing is a feature supported by the CDX server to remove duplicates from the API response. In the next section, we make the API not return multiple/duplicate archives for a post.
 
-### test 
+### Making the CDX API not return multiple archives for URLs
+
+The `collapses` parameter of `WaybackMachineCDXServerAPI` class takes a list as an argument. See <https://github.com/akamhy/waybackpy/wiki/Python-package-docs#collapsing> for more info about collapsing.
 
 ```python
+from waybackpy import WaybackMachineCDXServerAPI
 
+user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
+url = "https://twitter.com/elonmusk"
+
+wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix", collapses=["urlkey"]) 
+#  prefix match enabled with urlkey based collapsing active
+
+snapshots = wayback.snapshots() # <class 'generator'>
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
 ```
