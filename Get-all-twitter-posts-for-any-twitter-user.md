@@ -75,3 +75,21 @@ snapshots = wayback.snapshots() # <class 'generator'>
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+
+### Retrieving archives of tweets between a start date and an end date
+The parameter `start_timestamp` and `end_timestamp` takes timestamp as an argument. The ranges are inclusive and are specified in the same 1 to 14 digit format used for Wayback captures: `yyyyMMddhhmmss`. Visit <https://github.com/akamhy/waybackpy/wiki/Python-package-docs#filtering> for more information.
+
+```
+from waybackpy import WaybackMachineCDXServerAPI
+
+user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
+url = "https://twitter.com/jack"
+
+wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix", collapses=["urlkey"], start_timestamp="2010", end_timestamp="2014") 
+#  timeframe bound prefix matching enabled along with active urlkey based collapsing
+
+snapshots = wayback.snapshots() # <class 'generator'>
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
