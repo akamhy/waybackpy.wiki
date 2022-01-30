@@ -14,11 +14,11 @@ It is written primarily by me([akamhy](https://github.com/akamhy)) so yes, I hav
 
 How to install waybackpy? Visit <https://github.com/akamhy/waybackpy#-installation>.
 
-In the post, we will be using the Twitter user, [elonmusk](https://twitter.com/elonmusk) for example code.
+In the post, we will be using the Twitter user, [jack](https://twitter.com/jack) for example code.
 
 ### Retrieving all archives of the Twitter profile of a user
 
-In this section, we will be retrieving all archives for the webpage at <https://twitter.com/elonmusk>.
+In this section, we will be retrieving all archives for the webpage at <https://twitter.com/jack>.
 
 The `WaybackMachineCDXServerAPI` class is the interface for the CDX API. It can take many arguments including `url` and `user_agent`. We will be exploring others later in this post.
 
@@ -26,7 +26,7 @@ The `WaybackMachineCDXServerAPI` class is the interface for the CDX API. It can 
 from waybackpy import WaybackMachineCDXServerAPI
 
 user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
-url = "https://twitter.com/elonmusk"
+url = "https://twitter.com/jack"
 
 wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent) # only the exact match
 
@@ -40,13 +40,13 @@ The `snapshots` method of the `WaybackMachineCDXServerAPI` returns a generator, 
 
 ### Retrieving all archives for all posts by a Twitter user
 
-Notice the argument `prefix` passed to a parameter called `match_type`. This tells the CDX API to return the snapshots(archives) which have <https://twitter.com/elonmusk> as the prefix.
+Notice the argument `prefix` passed to a parameter called `match_type`. This tells the CDX API to return the snapshots(archives) which have <https://twitter.com/jack> as the prefix.
 
 ```python
 from waybackpy import WaybackMachineCDXServerAPI
 
 user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
-url = "https://twitter.com/elonmusk"
+url = "https://twitter.com/jack"
 
 wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix") # prefix match enabled
 snapshots = wayback.snapshots() # <class 'generator'>
@@ -65,7 +65,7 @@ The `collapses` parameter of `WaybackMachineCDXServerAPI` class takes a list as 
 from waybackpy import WaybackMachineCDXServerAPI
 
 user_agent = "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1"
-url = "https://twitter.com/elonmusk"
+url = "https://twitter.com/jack"
 
 wayback = WaybackMachineCDXServerAPI(url=url, user_agent=user_agent, match_type="prefix", collapses=["urlkey"]) 
 #  prefix match enabled with urlkey based collapsing active
