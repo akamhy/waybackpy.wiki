@@ -57,7 +57,7 @@ datetime.datetime(2022, 1, 22, 10, 20, 14)
 https://web.archive.org/web/19981111184551/http://google.com:80/
 >>> availability_api.archive_url
 'https://web.archive.org/web/19981111184551/http://google.com:80/'
->>> availability_api.JSON
+>>> availability_api.json
 {'url': 'https://www.google.com', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/19981111184551/http://google.com:80/', 'timestamp': '19981111184551'}}, 'timestamp': '199401221029'}
 >>> availability_api.timestamp()
 datetime.datetime(1998, 11, 11, 18, 45, 51)
@@ -78,7 +78,7 @@ https://web.archive.org/web/20220122070041/https://www.eff.org/
 'https://web.archive.org/web/20220122070041/https://www.eff.org/'
 >>> availability_api.timestamp()
 datetime.datetime(2022, 1, 22, 7, 0, 41)
->>> availability_api.JSON
+>>> availability_api.json
 {'url': 'https://www.eff.org', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20220122070041/https://www.eff.org/', 'timestamp': '20220122070041'}}, 'timestamp': '20220122104234'}
 ```
 
@@ -94,7 +94,7 @@ datetime.datetime(2022, 1, 22, 7, 0, 41)
 >>> availability_api = WaybackMachineAvailabilityAPI(url, user_agent=user_agent)
 >>> availability_api.near(year=2012, month=10, day=29, hour=12, minute=16)
 https://web.archive.org/web/20121029122242/https://www.facebook.com/zuck
->>> availability_api.JSON
+>>> availability_api.json
 {'url': 'https://www.facebook.com/zuck', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20121029122242/https://www.facebook.com/zuck', 'timestamp': '20121029122242'}}, 'timestamp': '201210291216'}
 >>> availability_api.timestamp()
 datetime.datetime(2012, 10, 29, 12, 22, 42)
@@ -111,7 +111,7 @@ https://web.archive.org/web/20080114115458/http://www.google.com/
 'https://web.archive.org/web/20080114115458/http://www.google.com/'
 >>> availability_api.timestamp()
 datetime.datetime(2008, 1, 14, 11, 54, 58)
->>> availability_api.JSON
+>>> availability_api.json
 {'url': 'https://www.google.com', 'archived_snapshots': {'closest': {'status': '200', 'available': True, 'url': 'http://web.archive.org/web/20080114115458/http://www.google.com/', 'timestamp': '20080114115458'}}, 'timestamp': '20080112132418'}
 ```
 
