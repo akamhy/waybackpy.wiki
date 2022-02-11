@@ -1,9 +1,6 @@
 Ever wanted to get all the URLs for all tweets including the deleted ones for a Twitter user? If yes, then you are in luck because of the Wayback Machine you can. Before we go ahead I would like to clarify that the title is a bit clickbaity as we can't get all the URLs but certainly we can get all the tweets that were archived on the Wayback Machine.
 
 
-> :warning: **NOTE**: I don't like politically-motivated witch-hunting and am a hundred percent against canceling someone for something they tweeted 10 years ago or if they were below 18. This is an educational post and I am not promoting the cancel culture in any way.
-
-
 Wayback Machine has three useful public APIs: SavePageNow API, Availability API, and the CDX API. For fetching all archived tweets by a user, we will be using the CDX API. 
 
 What is CDX API? <br />
