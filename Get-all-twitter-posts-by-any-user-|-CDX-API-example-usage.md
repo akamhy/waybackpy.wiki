@@ -17,7 +17,7 @@ Also, we will be using the Twitter user, [jack](https://twitter.com/jack) in the
 
 In this section, we will be retrieving all archives for the webpage at <https://twitter.com/jack>.
 
-The `WaybackMachineCDXServerAPI` class is the interface for the CDX API. It can take many arguments including `url` and `user_agent`. We will be exploring others later in this post.
+The `WaybackMachineCDXServerAPI` class is the interface for the CDX API. It can take many arguments including `url` and `user_agent`. Other arguments will be explored later in this post.
 
 ```python
 from waybackpy import WaybackMachineCDXServerAPI
