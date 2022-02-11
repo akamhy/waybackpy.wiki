@@ -11,7 +11,7 @@ It is written primarily by me([akamhy](https://github.com/akamhy)) so yes, I hav
 
 How to install waybackpy? Visit <https://github.com/akamhy/waybackpy#-installation>.
 
-In the post, we will be using the Twitter user, [jack](https://twitter.com/jack) for example code.
+Also, we will be using the Twitter user, [jack](https://twitter.com/jack) in the example code.
 
 ### Retrieving all archives of the Twitter profile of a user
 
