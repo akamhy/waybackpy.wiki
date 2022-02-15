@@ -27,4 +27,4 @@ The saved URL has to be parsed from the headers, for example, response header:
   - Endpoint: <https://web.archive.org/cdx/search/cdx>
   - Complex querying, filtering, and analysis of Wayback capture data.
   - Read more @ <https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server>
-  - Return Type: text/plain
+  - Return Type: text/plain or JSON
