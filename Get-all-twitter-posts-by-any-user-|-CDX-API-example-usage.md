@@ -58,6 +58,12 @@ for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
 
+Equivalent CLI interface command:
+
+```bash
+waybackpy --url "https://twitter.com/jack" --user-agent "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1" --cdx --cdx-print archiveurl --match-type prefix
+```
+
 But it contains a lot of duplicate archives for the same URLs. How do we remove the duplicate archives? Collapsing is a feature supported by the CDX server to remove duplicates from the API response. In the next section, we make the API not return multiple/duplicate archives for a post.
 
 ### Making the CDX API not return multiple archives for the same URL
