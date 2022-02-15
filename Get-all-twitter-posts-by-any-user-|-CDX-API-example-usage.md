@@ -108,3 +108,9 @@ snapshots = wayback.snapshots() # <class 'generator'>
 for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
+
+Equivalent CLI interface command:
+
+```bash
+waybackpy --url "https://twitter.com/jack" --user-agent "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1" --cdx --cdx-print archiveurl --match-type prefix --collapse urlkey --to 2014 --from 2010
+```
