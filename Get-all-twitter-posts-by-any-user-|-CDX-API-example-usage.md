@@ -33,6 +33,12 @@ for snapshot in snapshots:
     print(snapshot.archive_url)
 ```
 
+Equivalent CLI interface command:
+
+```bash
+waybackpy --url "https://twitter.com/jack" --user-agent "Mozilla/5.0 (MacBook Air; M1 Mac OS X 11_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/604.1" --cdx --cdx-print archiveurl
+```
+
 The `snapshots` method of the `WaybackMachineCDXServerAPI` returns a generator, it returns a generator as we can run out of memory if we use a list. For some URLs like <https://www.google.com>, there are millions of archives.
 
 ### Retrieving all archives for all posts by a Twitter user
