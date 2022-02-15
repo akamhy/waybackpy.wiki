@@ -172,3 +172,15 @@ waybackpy --url akamhy.github.io --user_agent "my-user-agent" --known_urls --sub
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackpyKnownUrlsFromWaybackMachine#main.sh></sub>
+
+
+### CDX Server API
+
+#### Basic usage
+
+#### Url Match Scope
+
+#### Filtering
+
+#### Collapsing
+
