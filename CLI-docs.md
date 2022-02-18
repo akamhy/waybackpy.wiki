@@ -87,18 +87,6 @@ Archive URL:
 https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
 ```
 
-Use the `--json` flag to get the availability API's JSON response.
-
-```bash
-waybackpy --url "https://en.wikipedia.org/wiki/SpaceX" --user_agent "my-unique-user-agent" --oldest --json
-```
-```bash
-Archive URL:
-https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX
-JSON response:
-{"url": "https://en.wikipedia.org/wiki/SpaceX", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/SpaceX", "timestamp": "20040803000845"}}, "timestamp": "199401021436"}
-```
-
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashOldest></sub>
 
 ### Newest archive
@@ -113,18 +101,6 @@ waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-
 ```bash
 Archive URL:
 https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
-```
-
-Use the `--json` flag to get the availability API's JSON response.
-
-```bash
-waybackpy --url "https://en.wikipedia.org/wiki/YouTube" --user_agent "my-unique-user-agent" --newest --json
-```
-```bash
-Archive URL:
-https://web.archive.org/web/20220102124306/https://en.wikipedia.org/wiki/YouTube
-JSON response:
-{"url": "https://en.wikipedia.org/wiki/YouTube", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20220102124306/https://en.wikipedia.org/wiki/YouTube", "timestamp": "20220102124306"}}, "timestamp": "20220102143824"}
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
@@ -142,16 +118,6 @@ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 200
 ```bash
 Archive URL:
 https://web.archive.org/web/20080808014003/http://www.google.com:80/
-```
-
-Use the `--json` flag to get the availability API's JSON response.
-
-```bash
-$ waybackpy --url google.com --user_agent "my-unique-user-agent" --near --year 2008 --month 8 --day 8 --hour 8 --json
-Archive URL:
-https://web.archive.org/web/20080808014003/http://www.google.com:80/
-JSON response:
-{"url": "google.com", "archived_snapshots": {"closest": {"status": "200", "available": true, "url": "http://web.archive.org/web/20080808014003/http://www.google.com:80/", "timestamp": "20080808014003"}}, "timestamp": "200808080840"}
 ```
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNear></sub>
