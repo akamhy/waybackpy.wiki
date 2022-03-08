@@ -7,7 +7,7 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
 * [Oldest archive URL](#oldest-archive)
 * [Newest archive URL](#newest-archive)
 * [Archive near specified time](#archive-near-time)
-* [Fetch all the URLs that the Wayback Machine knows for a domain](#fetch-all-the-urls-that-the-wayback-machine-knows-for-a-domain)
+* [Fetch all the known URLs for a host/domain](#fetch-all-the-urls-that-the-wayback-machine-knows-for-a-domain)
 * [CDX Server API](#cdx-server-api)
   * [Basic usage](#basic-usage)
   * [Url Match Scope](#url-match-scope)
