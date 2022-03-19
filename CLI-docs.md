@@ -173,6 +173,18 @@ com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220315194257 https://gi
 
 #### Url Match Scope
 
+The default behavior is to return matches for an exact URL. However, the CDX server can also return results matching a certain prefix, a certain host, or all sub-hosts by using the `--match-type param`.
+
+  - `--match-type exact `  (default if omitted) will return results matching exactly archive.org/about/
+  - `--match-type prefix ` will return results for all results under the path archive.org/about/
+  - `--match-type host ` will return results from host archive.org
+  - `--match-type domain ` will return results from host archive.org and all sub-hosts *.archive.org
+
+```bash
+waybackpy --url "archive.org/about/" --user-agent "your-user-agent" --cdx --match-type "prefix" --cdx-print "archiveurl"
+```
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
+
 #### Filtering
 
 #### Collapsing
