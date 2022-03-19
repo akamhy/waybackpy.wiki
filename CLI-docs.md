@@ -282,16 +282,9 @@ for snapshot in snapshots:
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-second#main.py> </sub>
 
   - Ex: Only show unique URLs in a prefix query (filtering out captures except for the first capture of a given URL). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
-```python
-from waybackpy import Cdx
-url = "archive.org"
-user_agent = "Your-apps-user-agent"
 
-cdx = Cdx(url=url, user_agent=user_agent, collapses=["urlkey"], match_type="prefix")
-snapshots = cdx.snapshots()
-
-for snapshot in snapshots:
-    print(snapshot.archive_url)
+```bash
+waybackpy --url archive.org --user-agent "i'm-user-agent" --cdx --match-type prefix --collapse urlkey --cdx-print archiveurl
 ```
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-last#main.py> </sub>
 
