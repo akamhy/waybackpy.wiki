@@ -187,5 +187,111 @@ waybackpy --url "archive.org/about/" --user-agent "your-user-agent" --cdx --matc
 
 #### Filtering
 
+###### Date Range
+Date Range: Results may be filtered by timestamp using --to and --from params. The **ranges are inclusive** and are specified in the same 1 to 14 digit format used for Wayback captures: yyyyMMddhhmmss
+
+```bash
+waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 --to 2000 --cdx-print archiveurl
+```
+
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Filtering-Date-Range#main.py> </sub>
+
+###### Regex filtering
+  - It is possible to filter on a specific field or the entire CDX line (which is space-delimited). Filtering by specific field is often simpler. Any number of filter params of the following form may be specified: filters=["[!]field:regex"] may be specified.
+
+
+
+    - field is one of the named cdx fields (listed in the JSON query) or an index of the field. It is often useful to filter by mimetype or statuscode
+
+
+    - Optional: ! before the query inverts the match, that is, will return results that do NOT match the regex.
+
+
+    - regex is any standard Java regex pattern (http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html)
+
+  - Ex: Query for 2 capture results with a non-200 status code:
+
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, filters=["!statuscode:200"])
+snapshots = cdx.snapshots()
+
+i = 0
+for snapshot in snapshots:
+    print(snapshot.statuscode, snapshot.archive_url)
+    i += 1
+    if i == 2:
+        break
+```
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1#main.py></sub>
+
+  - Ex: Query for 10 capture results with a non-200 status code and non text/html mime type matching a specific digest:
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, filters=["!statuscode:200", "!mimetype:text/html", "digest:2WAXX5NUWNNCS2BDKCO5OVDQBJVNKIVV"])
+snapshots = cdx.snapshots()
+
+i = 0
+for snapshot in snapshots:
+    print(snapshot.digest, snapshot.statuscode, snapshot.archive_url)
+    i += 1
+    if i == 10:
+        break
+```
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering2#main.py> </sub>
+
+
 #### Collapsing
+
+A new form of filtering is the option to 'collapse' results based on a field, or a substring of a field. Collapsing is done on adjacent cdx lines where all captures after the first one that is duplicate and are filtered out. This is useful for filtering out captures that are 'too dense' or when looking for unique captures.
+
+To use collapsing, add one or more field or field:N to 'collapses=[]' where the field is one of (urlkey, timestamp, original, mimetype, statuscode, digest, and length) and N is the first N characters of the field to test.
+
+  - Ex: Only show at most 1 capture per hour (compare the first 10 digits of the timestamp field). Given 2 captures 20130226010000 and 20130226010800, since the first 10 digits 2013022601 matches, the 2nd capture will be filtered out.
+```python 
+from waybackpy import Cdx
+url = "google.com"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, collapses=["timestamp:10"])
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
+<sub>Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
+
+  - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
+```python
+from waybackpy import Cdx
+url = "google.com"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, collapses=["digest"])
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-second#main.py> </sub>
+
+  - Ex: Only show unique URLs in a prefix query (filtering out captures except for the first capture of a given URL). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
+```python
+from waybackpy import Cdx
+url = "archive.org"
+user_agent = "Your-apps-user-agent"
+
+cdx = Cdx(url=url, user_agent=user_agent, collapses=["urlkey"], match_type="prefix")
+snapshots = cdx.snapshots()
+
+for snapshot in snapshots:
+    print(snapshot.archive_url)
+```
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-last#main.py> </sub>
 
