@@ -147,7 +147,29 @@ waybackpy --url akamhy.github.io --user_agent "my-user-agent" --known_urls --sub
 
 ### CDX Server API
 
+This CDX server API doc is derived from the <https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md>.
+
+
 #### Basic usage
+
+The following code snippet should print all archives with <https://github.com/akamhy/> as prefix as we are using the wildcard "*".
+```bash
+waybackpy --url "https://github.com/akamhy/*" --user-agent "Your-user-agent" --cdx
+```
+
+```bash
+com,github)/akamhy/akamhy/waybackpy 20220210225324 https://github.com/akamhy/akamhy/waybackpy text/html 404 7NTMXPAOO2NTAH3EDOYQOGQBBS7YTZVM 113680
+com,github)/akamhy/antispam 20210113054521 https://github.com/akamhy/antispam text/html 404 DOVRV3NM56PCPIQ2IH2RUINLRDDFXXZO 17318
+com,github)/akamhy/dhashpy 20211001180207 https://github.com/akamhy/dhashpy text/html 200 56W6EQISXHZ4PXBCRN7G7ZGWPV2YEMQG 37087
+.
+. # Many URLs redacted for readability
+.
+com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220310220909 https://github.com/akamhy/waybackpy/workflows/Tests/badge.svg image/svg+xml 200 YQ7L3MX5WXNUY4BZIL4INNDVZF4JXZXJ 2459
+com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220315150044 https://github.com/akamhy/waybackpy/workflows/Tests/badge.svg warc/revisit - YQ7L3MX5WXNUY4BZIL4INNDVZF4JXZXJ 1375
+com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220315194257 https://github.com/akamhy/waybackpy/workflows/Tests/badge.svg warc/revisit - YQ7L3MX5WXNUY4BZIL4INNDVZF4JXZXJ 1374
+```
+
+<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
 
 #### Url Match Scope
 
