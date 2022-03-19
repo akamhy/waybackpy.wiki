@@ -268,16 +268,8 @@ for snapshot in snapshots:
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
 
   - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
-```python
-from waybackpy import Cdx
-url = "google.com"
-user_agent = "Your-apps-user-agent"
-
-cdx = Cdx(url=url, user_agent=user_agent, collapses=["digest"])
-snapshots = cdx.snapshots()
-
-for snapshot in snapshots:
-    print(snapshot.archive_url)
+```bash
+waybackpy --url "google.com" --user-agent "Your-apps-user-agent" --cdx --collapse "digest" --cdx-print "archiveurl"
 ```
 <sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-second#main.py> </sub>
 
