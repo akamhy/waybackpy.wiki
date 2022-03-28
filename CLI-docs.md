@@ -14,6 +14,8 @@ You are currently reading **waybackpy docs to use it as a CLI tool**. If you wan
   * [Filtering](#filtering)
   * [Collapsing](#collapsing)
 
+-----------------------------------------------------
+
 ### Installation
 
 #### PyPi
@@ -34,6 +36,7 @@ Use containerized [snap package of waybackpy](https://snapcraft.io/waybackpy) fo
 
 webpage: <https://aur.archlinux.org/packages/waybackpy>
 
+-----------------------------------------------------
 
 ### Save
 
