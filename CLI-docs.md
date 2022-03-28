@@ -28,7 +28,7 @@ pip install waybackpy -U
 
 webpage: <https://snapcraft.io/waybackpy>
 
-If you only want to use waybackpy as a CLI tool on a Linux machine, snap is the best and officially recommended way to do so.
+Use containerized [snap package of waybackpy](https://snapcraft.io/waybackpy) for using waybackpy as a CLI tool across many different Linux distributions.
 
 #### Arch User Repository (AUR)
 
