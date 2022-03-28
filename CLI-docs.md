@@ -75,6 +75,7 @@ Save API headers:
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashSave></sub>
 
+-----------------------------------------------------
 
 ### Oldest archive
 
@@ -92,6 +93,8 @@ https://web.archive.org/web/20040803000845/http://en.wikipedia.org:80/wiki/Space
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashOldest></sub>
 
+-----------------------------------------------------
+
 ### Newest archive
 
 This feature uses Wayback Machine's [Availability API](./Wayback-Machine-APIs#availability-api).
@@ -108,6 +111,7 @@ https://web.archive.org/web/20220101184323/https://en.wikipedia.org/wiki/YouTube
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNewest></sub>
 
+-----------------------------------------------------
 
 ### Archive near time
 
@@ -125,6 +129,7 @@ https://web.archive.org/web/20080808014003/http://www.google.com:80/
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackPyBashNear></sub>
 
+-----------------------------------------------------
 
 #### Fetch all the URLs that the Wayback Machine knows for a domain
 
@@ -147,6 +152,7 @@ waybackpy --url akamhy.github.io --user_agent "my-user-agent" --known_urls --sub
 
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/WaybackpyKnownUrlsFromWaybackMachine#main.sh></sub>
 
+-----------------------------------------------------
 
 ### CDX Server API
 
