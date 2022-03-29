@@ -221,7 +221,7 @@ waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 -
   - Ex: Query for capture results with a non-200 status code:
 
 ```bash
-waybackpy --url archive.org --user-agent user-agent-example --cdx --filter \!statuscode:200
+ waybackpy --url archive.org --user-agent user-agent-example --cdx --filter \!statuscode:200 --cdx-print archiveurl --cdx-print statuscode
 ```
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1#main.py></sub>
 
