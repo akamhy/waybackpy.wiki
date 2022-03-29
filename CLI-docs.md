@@ -225,21 +225,9 @@ waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 -
 ```
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering1#main.py></sub>
 
-  - Ex: Query for 10 capture results with a non-200 status code and non text/html mime type matching a specific digest:
-```python
-from waybackpy import Cdx
-url = "archive.org"
-user_agent = "Your-apps-user-agent"
-
-cdx = Cdx(url=url, user_agent=user_agent, filters=["!statuscode:200", "!mimetype:text/html", "digest:2WAXX5NUWNNCS2BDKCO5OVDQBJVNKIVV"])
-snapshots = cdx.snapshots()
-
-i = 0
-for snapshot in snapshots:
-    print(snapshot.digest, snapshot.statuscode, snapshot.archive_url)
-    i += 1
-    if i == 10:
-        break
+  - Ex: Query for capture results with non text/html mime type matching a specific digest:
+```bash
+waybackpy --url archive.org --user-agent user-agent-example --cdx  --filter \!mimetype:text/html --filter digest:2WAXX5NUWNNCS2BDKCO5OVDQBJVNKIVV --cdx-print archiveurl  --cdx-print mimetype --cdx-print digest
 ```
 <sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering2#main.py> </sub>
 
