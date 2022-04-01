@@ -255,5 +255,5 @@ waybackpy --url "google.com" --user-agent "Your-apps-user-agent" --cdx --collaps
 ```bash
 waybackpy --url archive.org --user-agent "i'm-user-agent" --cdx --match-type prefix --collapse urlkey --cdx-print archiveurl
 ```
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-last#main.py> </sub>
+<sub >Try this out in your browser @ <https://replit.com/@akamhy/WaybackPy-Cdx-collapsing-last#main.sh> </sub>
 
