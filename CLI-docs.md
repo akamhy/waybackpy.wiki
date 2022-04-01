@@ -192,7 +192,7 @@ The default behavior is to return matches for an exact URL. However, the CDX ser
 ```bash
 waybackpy --url "archive.org/about/" --user-agent "your-user-agent" --cdx --match-type "prefix" --cdx-print "archiveurl"
 ```
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-UrlMatchScope#main.py> </sub>
+<sub >Try this out in your browser @ <https://replit.com/@akamhy/Waybackpy-CDX-Url-Match-Scope#main.sh> </sub>
 
 #### Filtering
 
