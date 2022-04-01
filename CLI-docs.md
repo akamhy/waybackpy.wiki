@@ -210,7 +210,7 @@ waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 -
 
 
 
-    - field is one of the named cdx fields (listed in the JSON query) or an index of the field. It is often useful to filter by mimetype or statuscode
+    - field is one of the named cdx fields or an index of the field. It is often useful to filter by mimetype or statuscode
 
 
     - Optional: ! before the query inverts the match, that is, will return results that do NOT match the regex.
