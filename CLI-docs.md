@@ -203,7 +203,7 @@ Date Range: Results may be filtered by timestamp using --to and --from params. T
 waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 --to 2000 --cdx-print archiveurl
 ```
 
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Filtering-Date-Range#main.py> </sub>
+<sub >Try this out in your browser @ <https://replit.com/@akamhy/Waybackpy-CDX-Filtering-Date-Range#main.sh> </sub>
 
 ###### Regex filtering
   - It is possible to filter on a specific field or the entire CDX line (which is space-delimited). Filtering by specific field is often simpler. Any number of filter params of the following form may be specified: filters=["[!]field:regex"] may be specified.
