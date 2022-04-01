@@ -229,7 +229,7 @@ waybackpy --url google.com --user-agent Your-apps-user-agent --cdx --from 1998 -
 ```bash
 waybackpy --url archive.org --user-agent user-agent-example --cdx  --filter \!mimetype:text/html --filter digest:2WAXX5NUWNNCS2BDKCO5OVDQBJVNKIVV --cdx-print archiveurl  --cdx-print mimetype --cdx-print digest
 ```
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/filtering2#main.py> </sub>
+<sub>Try this out in your browser @ <https://replit.com/@akamhy/WaybackPy-Cdx-filtering2#main.sh> </sub>
 
 
 #### Collapsing
