@@ -248,7 +248,7 @@ waybackpy --url "google.com" --user-agent "Your-apps-user-agent" --cdx --collaps
 ```bash
 waybackpy --url "google.com" --user-agent "Your-apps-user-agent" --cdx --collapse "digest" --cdx-print "archiveurl"
 ```
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-second#main.py> </sub>
+<sub >Try this out in your browser @ <https://replit.com/@akamhy/WaybackPy-Cdx-collapsing-second#main.sh> </sub>
 
   - Ex: Only show unique URLs in a prefix query (filtering out captures except for the first capture of a given URL). This is similar to the old prefix query in wayback (note: this query may be slow at the moment):
 
