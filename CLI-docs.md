@@ -242,7 +242,7 @@ To use collapsing, add one or more field or field:N to 'collapses=[]' where the 
 ```bash 
 waybackpy --url "google.com" --user-agent "Your-apps-user-agent" --cdx --collapse "timestamp:10"
 ```
-<sub>Try this out in your browser @ <https://repl.it/@akamhy/Cdx-collapsing-first#main.py> </sub>
+<sub>Try this out in your browser @ <https://replit.com/@akamhy/WaybackPy-Cdx-collapsing-first#main.sh> </sub>
 
   - Ex: Only show unique captures by digest (note that only adjacent digest are collapsed, duplicates elsewhere in the cdx are not affected)
 ```bash
