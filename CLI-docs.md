@@ -178,7 +178,7 @@ com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220315150044 https://gi
 com,github)/akamhy/waybackpy/workflows/tests/badge.svg 20220315194257 https://github.com/akamhy/waybackpy/workflows/Tests/badge.svg warc/revisit - YQ7L3MX5WXNUY4BZIL4INNDVZF4JXZXJ 1374
 ```
 
-<sub >Try this out in your browser @ <https://repl.it/@akamhy/CDX-Basic-usage#main.py> </sub>
+<sub >Try this out in your browser @ <https://replit.com/@akamhy/Waybackpy-CDX-BASIC#main.sh> </sub>
 
 #### Url Match Scope
 
